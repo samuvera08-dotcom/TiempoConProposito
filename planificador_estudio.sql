@@ -17,6 +17,14 @@ CREATE TABLE IF NOT EXISTS usuario (
     PRIMARY KEY (us_id)
 ) ENGINE=InnoDB;
 
+-- Los perfiles anteriores siguen siendo válidos sin credenciales.
+ALTER TABLE usuario
+    ADD COLUMN IF NOT EXISTS us_correo VARCHAR(254) NULL,
+    ADD COLUMN IF NOT EXISTS us_clave_hash VARCHAR(255) NULL,
+    ADD COLUMN IF NOT EXISTS us_recuperacion_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,
+    ADD COLUMN IF NOT EXISTS us_version_sesion BIGINT UNSIGNED NOT NULL DEFAULT 1,
+    ADD UNIQUE INDEX IF NOT EXISTS uq_usuario_correo (us_correo);
+
 CREATE TABLE IF NOT EXISTS evento (
     ev_id BIGINT NOT NULL AUTO_INCREMENT,
     ev_titulo VARCHAR(150) NOT NULL,
@@ -314,7 +322,7 @@ CREATE OR REPLACE PROCEDURE PreTiempo_consultar_usuario(
     IN v_us_id BIGINT
 )
 SQL SECURITY INVOKER
-SELECT * FROM usuario
+SELECT us_id, us_nombre, us_apellido FROM usuario
 WHERE v_us_id IS NULL OR us_id = v_us_id
 ORDER BY us_id;
 
@@ -335,6 +343,43 @@ CREATE OR REPLACE PROCEDURE PreTiempo_eliminar_usuario(
 SQL SECURITY INVOKER
 DELETE FROM usuario
 WHERE us_id = v_us_id;
+
+-- Acceso a la cuenta. PHP verifica la contraseña y mantiene la sesión.
+CREATE OR REPLACE PROCEDURE PreTiempo_registrar_cuenta(
+    IN nombre VARCHAR(100), IN apellido VARCHAR(100), IN correo VARCHAR(254),
+    IN clave_hash VARCHAR(255), IN recuperacion_hash CHAR(64)
+)
+SQL SECURITY INVOKER
+INSERT INTO usuario (us_nombre, us_apellido, us_correo, us_clave_hash, us_recuperacion_hash)
+VALUES (nombre, apellido, correo, clave_hash, recuperacion_hash);
+
+CREATE OR REPLACE PROCEDURE PreTiempo_acceso_por_correo(IN correo VARCHAR(254))
+SQL SECURITY INVOKER
+SELECT us_id, us_clave_hash, us_version_sesion FROM usuario WHERE us_correo = correo;
+
+CREATE OR REPLACE PROCEDURE PreTiempo_restablecer_clave(
+    IN correo VARCHAR(254), IN codigo_actual CHAR(64),
+    IN clave_nueva VARCHAR(255), IN codigo_nuevo CHAR(64)
+)
+SQL SECURITY INVOKER
+UPDATE usuario
+SET us_clave_hash = clave_nueva, us_recuperacion_hash = codigo_nuevo,
+    us_version_sesion = us_version_sesion + 1
+WHERE us_correo = correo AND us_recuperacion_hash = codigo_actual;
+
+CREATE OR REPLACE PROCEDURE PreTiempo_panel_usuario(IN usuario_id BIGINT, IN version_actual BIGINT UNSIGNED)
+SQL SECURITY INVOKER
+SELECT u.us_nombre, u.us_apellido,
+    (SELECT COUNT(*) FROM materia m WHERE m.us_id = u.us_id) AS materias,
+    (SELECT COUNT(*) FROM plan_estudio p JOIN materia m ON m.mat_id = p.mat_id
+        WHERE m.us_id = u.us_id) AS planes,
+    (SELECT COUNT(*) FROM evento e WHERE e.us_id = u.us_id AND
+        TIMESTAMP(e.ev_fecha, e.ev_hora_fin) >= NOW()) AS eventos_pendientes,
+    (SELECT COALESCE(SUM(s.minutos_reales), 0) FROM sesion_estudio s
+        JOIN evento e ON e.ev_id = s.ev_id JOIN plan_estudio p ON p.p_id = s.p_id
+        JOIN materia m ON m.mat_id = p.mat_id
+        WHERE e.us_id = u.us_id AND m.us_id = u.us_id) AS minutos_estudiados
+FROM usuario u WHERE u.us_id = usuario_id AND u.us_version_sesion = version_actual;
 
 -- area_tiempo
 

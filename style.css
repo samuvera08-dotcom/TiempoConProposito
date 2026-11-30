@@ -150,3 +150,18 @@ button{
     justify-content: center;
     margin: auto;
 }
+
+.cuenta { width: min(94%, 60rem); margin: 3rem auto; }
+.cuenta form, .aviso { width: min(100%, 27rem); margin: 1rem auto; }
+.cuenta h1, .cuenta h2, .resumen dd { color: #094d52; }
+.cuenta h1 { margin-bottom: 1rem; }
+.cuenta label, .cuenta .olvide { display: block; margin-top: 1rem; }
+.cuenta input:focus-visible { outline: 2px solid #094d52; }
+.aviso, .resumen, .metricas div { padding: 1.25rem; background: white; border-radius: .5rem; }
+.aviso code { display: block; margin-top: 1rem; overflow-wrap: anywhere; }
+.metricas { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.metricas div { background: #edf5f4; }
+.metricas dd { font-size: 2rem; font-weight: 700; }
+.salida { width: auto; padding: 0; background: transparent; border: 0; }
+.salida button { margin: 0; }
+button { cursor: pointer; }

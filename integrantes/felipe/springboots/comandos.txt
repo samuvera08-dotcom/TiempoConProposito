@@ -1,0 +1,42 @@
+PreTiempo | Peticiones para Postman
+
+Servidor local: http://localhost:8080
+Usuario de práctica en planificador_estudio: usId=1 (Prueba Postman).
+El parámetro usId selecciona los datos del usuario del ejercicio.
+
+Preparación
+1. Inicia MySQL en XAMPP y ejecuta TiempoConPropositoApplication en Eclipse.
+   La conexión local usa root y contraseña vacía. Si tu base usa otras
+   credenciales, configura DB_USER y DB_PASSWORD en la ejecución de Eclipse.
+2. En Postman selecciona Authorization > No Auth.
+3. Para POST y PUT elige Body > raw > JSON.
+
+ÁREA DE TIEMPO
+POST   http://localhost:8080/api/area-tiempo?usId=1
+       {"nombre":"Estudio"}
+       Esperado: 201. Guarda el areaId devuelto como variable de colección:
+       pm.collectionVariables.set("areaId", pm.response.json().areaId);
+
+GET    http://localhost:8080/api/area-tiempo?usId=1
+GET    http://localhost:8080/api/area-tiempo/{{areaId}}?usId=1
+PUT    http://localhost:8080/api/area-tiempo/{{areaId}}?usId=1
+       {"nombre":"Estudio y lectura"}
+DELETE http://localhost:8080/api/area-tiempo/{{areaId}}?usId=1
+
+PRESUPUESTO SEMANAL
+POST   http://localhost:8080/api/presupuesto-semanal?usId=1
+       {"semanaInicio":"2026-11-30","minutosDisponibles":600}
+       Esperado: 201. Guarda el presupuestoId en Scripts > Post-response:
+       pm.collectionVariables.set("presupuestoId", pm.response.json().presupuestoId);
+
+GET    http://localhost:8080/api/presupuesto-semanal?usId=1
+GET    http://localhost:8080/api/presupuesto-semanal/{{presupuestoId}}?usId=1
+PUT    http://localhost:8080/api/presupuesto-semanal/{{presupuestoId}}?usId=1
+       {"semanaInicio":"2026-11-30","minutosDisponibles":720}
+DELETE http://localhost:8080/api/presupuesto-semanal/{{presupuestoId}}?usId=1
+
+Comprobación
+Después del PUT repite el GET por ID para ver el cambio (200).
+Después del DELETE (204) repite ese GET y obtendrás 404.
+Un nombre vacío o minutos fuera de 0 a 10080 devuelve 400.
+Para un mismo usuario, repetir un nombre de área o una semana devuelve 409.

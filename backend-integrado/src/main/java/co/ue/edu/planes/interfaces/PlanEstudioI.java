@@ -1,9 +1,9 @@
-package co.edu.ue.interfaces;
+package co.ue.edu.planes.interfaces;
 
 import java.util.List;
 import java.util.Optional;
 
-import co.edu.ue.entities.PlanEstudio;
+import co.ue.edu.planes.entities.PlanEstudio;
 
 
 

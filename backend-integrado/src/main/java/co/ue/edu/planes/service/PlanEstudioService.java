@@ -1,4 +1,4 @@
-package co.edu.ue.service;
+package co.ue.edu.planes.service;
 
 import java.util.List;
 import java.util.Optional;
@@ -6,9 +6,9 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import co.edu.ue.entities.PlanEstudio;
-import co.edu.ue.interfaces.PlanEstudioI;
-import co.edu.ue.repository.PlanEstudioRepository;
+import co.ue.edu.planes.entities.PlanEstudio;
+import co.ue.edu.planes.interfaces.PlanEstudioI;
+import co.ue.edu.planes.repository.PlanEstudioRepository;
 
 @Service
 

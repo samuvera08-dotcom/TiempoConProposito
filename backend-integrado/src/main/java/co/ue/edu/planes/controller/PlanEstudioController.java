@@ -1,4 +1,4 @@
-package co.edu.ue.controller;
+package co.ue.edu.planes.controller;
 
 
 import java.util.List;
@@ -16,8 +16,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import co.edu.ue.entities.PlanEstudio;
-import co.edu.ue.service.PlanEstudioService;
+import co.ue.edu.planes.entities.PlanEstudio;
+import co.ue.edu.planes.service.PlanEstudioService;
 
 @RestController
 public class PlanEstudioController {

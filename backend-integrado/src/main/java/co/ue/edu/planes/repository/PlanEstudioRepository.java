@@ -1,4 +1,4 @@
-package co.edu.ue.repository;
+package co.ue.edu.planes.repository;
 
 import java.util.List;
 
@@ -7,9 +7,9 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
-import co.edu.ue.entities.PlanEstudio;
-import co.edu.ue.interfaces.PlanEstudioI;
-import co.edu.ue.jpa.PlanEstudioJpa;
+import co.ue.edu.planes.entities.PlanEstudio;
+import co.ue.edu.planes.interfaces.PlanEstudioI;
+import co.ue.edu.planes.jpa.PlanEstudioJpa;
 
 @Repository
 public class PlanEstudioRepository implements PlanEstudioI{

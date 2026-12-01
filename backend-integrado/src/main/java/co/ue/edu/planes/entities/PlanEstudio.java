@@ -1,4 +1,4 @@
-package co.edu.ue.entities;
+package co.ue.edu.planes.entities;
 
 import java.io.Serializable;
 import jakarta.persistence.*;

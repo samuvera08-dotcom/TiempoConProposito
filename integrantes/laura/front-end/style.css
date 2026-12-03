@@ -206,3 +206,22 @@ textarea {
     resize: vertical; /* Permite al usuario cambiar la altura del textarea */
     min-height: 86px; /* Altura mínima para el textarea */
 }
+#formularioPrioridad {
+    display: grid;
+    gap: 10px; /* Espacio entre los elementos del formulario */
+}
+#formPrioridad label { 
+    margin-top: 2px; 
+    font-size: 12px; 
+}
+#formPrioridad input { 
+    width: 100%; 
+    padding: 8px 10px; 
+}
+.boton { 
+    min-height: 34px; 
+    padding: 7px 12px; 
+    border-radius: 7px; 
+    cursor: pointer; 
+    font-weight: 650; 
+}

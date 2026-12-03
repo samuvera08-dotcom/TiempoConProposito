@@ -103,6 +103,9 @@ nav {
 
 body{
   background-color: #f1efef;  
+  min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 button{
     width: 100%;
@@ -125,9 +128,12 @@ button{
     align-items: center;
     justify-content: space-between;
     gap: 14px;
-    background-color: #bcdbdd;
+    background-color: #d4ebecf8;
 }
-.selector-semana input { width: 130px; padding: 7px 9px; }
+.selector-semana input { 
+    width: 130px; 
+    padding: 7px 9px; 
+}
 .contenido{
     min-width: 48px;
     max-width: 1110px;
@@ -199,3 +205,44 @@ textarea {
     cursor: pointer; 
     font-weight: 650; 
 }
+.lista{
+    
+    margin-top: 11px;
+    padding-bottom: 10px;
+
+}
+.titulo-lista{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.titulo-lista h2{
+    margin-bottom: 8px;
+}
+.contador{
+    margin-top: -8px;
+    padding: 2px 7px;
+    border-radius: 25px;
+    background-color: #e0e2e2;
+    font-size: 13px;
+    font-weight: 600;
+}
+.lista-prioridades{
+    margin: 0;
+    padding: 0;
+}
+.mensaje{
+    min-height: 0;
+    margin: 5px 0 0;
+    color: #c91717;
+    font-size: 13px;
+}
+main{
+    flex: 1;
+}
+footer { 
+    padding: 16px; 
+    color: #5d6a6b; 
+    text-align: center; 
+    font-size: 15px; }
+    

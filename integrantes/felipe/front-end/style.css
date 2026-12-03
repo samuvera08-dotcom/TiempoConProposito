@@ -6,39 +6,42 @@
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-header{
+header {
     /*lo ponemos sin punto porque va a modificar una etiqueta completa*/
     background-color: #094d52;
     color: #ffffff;
-   
+
     /* Espaciado interno: 14px arriba/abajo y 28px izquierda/derecha */
     padding: 14px 28px;
     display: flex;
     align-items: center;
-    /* Empuja .marca a la izquierda y nav a la derecha */
+    /* Empuja .headnav a la izquierda y nav a la derecha */
     justify-content: space-between;
     gap: 30px;
     /* Permite que los elementos bajen de línea si la pantalla es muy estrecha */
     flex-wrap: wrap;
 }
-.headnav{
+
+.headnav {
     /* Pone la imagen y el div .texto uno al lado del otro */
     display: flex;
     align-items: center;
     /* Separación entre el reloj y el texto */
     gap: 12px;
 }
+
 .icono {
-    
     width: 65px;
     height: 65px;
     /* Evita que la imagen se deforme */
     object-fit: contain;
 }
+
 .titulo {
     font-size: 19px;
     font-weight: 700;
     line-height: 1.2;
+    color: white;
 }
 
 .subtitulo {
@@ -46,18 +49,20 @@ header{
     color: rgba(255, 255, 255, 0.85);
     margin-top: 3px;
 }
+
 nav {
     /* Alinea todos los enlaces en fila horizontal */
-    display:flex;
+    display: flex;
     align-items: center;
     gap: 18px;
     /* Permite que bajen de línea en pantallas pequeñas */
     flex-wrap: wrap;
 }
+
 .item {
     /* Permite aplicar padding y bordes correctamente a la etiqueta <a> */
     display: inline-block;
-    
+    background-color: #094d52;
     /* Elimina el subrayado azul clásico de los enlaces */
     text-decoration: none;
     color: rgba(255, 255, 255, 0.85);
@@ -69,64 +74,71 @@ nav {
     /* Animación suave al cambiar de color o fondo */
     transition: background-color 0.2s ease, color 0.2s ease;
 }
-.item:hover:not(.activo) {
+
+.item:hover:not(.seleccionado) {
     background-color: rgba(252, 255, 255, 0.85);
     color: #094d52;
-    
-}.item.seleccionado{
-    /*resalta la pestaña seleccionada */
-    background-color: rgba(255,255, 255, 0.85);
+}
+
+.item.seleccionado {
+    /*resalta la pestaña seleccionada*/
+    background-color: rgba(255, 255, 255, 0.85);
     color: #094d52;
 }
-.item.inicio{
-    border:1px solid #ffffff;
+
+.item.inicio {
+    border: 1px solid #ffffff;
 }
-.cajabody{
+
+.cajabody {
     min-height: 80vh;
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 20px;
+}
 
-}
-form{
-    justify-content: center;
-    align-items: center;
+.cajabody form {
     background: #ffffff;
-    width: 400px;
+    max-width: 400px;
     padding: 28px;
-    border: 1px solid#094d52;
-    
+    border: 1px solid #094d52;
+    width: 100%;
+    min-width: 0;
     border-radius: 5px;
-    
 }
-.tituloinicio{
+
+.tituloinicio {
     font-size: 35px;
-    
     color: #094d52;
-    align-items:center ;
+    align-items: center;
     justify-content: center;
     display: flex;
 }
-.subtituloInicio{
+
+.subtituloInicio {
     font-size: 17px;
     margin-bottom: 10px;
-    align-items:center ;
+    align-items: center;
     justify-content: center;
     display: flex;
 }
 
-form input[type="email"],form input[type="password"], form input[type= "text"]{
+.cajabody form input[type="email"],
+.cajabody form input[type="password"],
+.cajabody form input[type="text"] {
     width: 100%;
     padding: 11px;
     margin: 7px 0;
     border: 1px solid grey;
     border-radius: 8px;
-    outline: none;
     background: #7a787852;
 }
-body{
-  background-color: #dcebeb;  
+
+body {
+    background-color: #dcebeb;
 }
+
 button {
     background-color: transparent;
     color: #094d52;
@@ -144,37 +156,41 @@ button:hover {
     background-color: #094d52;
     color: white;
 }
-.olvide{
+
+.olvide {
     color: #094d52;
     font-weight: 500;
-    text-decoration: none;
     text-decoration: underline;
-    align-self: flex-end;
-}
-.imgUsu{
-    width: 30%;
-    height: 40%;
-    align-items: center;
     display: block;
-    justify-content: center;
+    text-align: right;
+}
+
+.imgUsu {
+    width: 30%;
+    height: auto;
+    display: block;
     margin: auto;
 }
-.barra{
+
+.barra {
     /*le da forma a la barra que contiene el calendario y demas items*/
     display: flex;
     align-items: center;
-    gap: 15px;/*separa los items*/
+    gap: 15px; /*separa los items*/
     background-color: #80c0c5;
-    padding: 8px 16px;/*distancia entre el borde y el texto*/
+    padding: 8px 16px; /*distancia entre el borde y el texto*/
     font-size: 13px;
+    flex-wrap: wrap;
 }
-.acciones{
-    /*mueve los botones de borrar todo y cargar datos a la izquierda*/
+
+.acciones {
+    /*mueve los botones de borrar todo y cargar datos a la derecha*/
     display: flex;
     gap: 15px;
     margin-left: auto;
-    
+    flex-wrap: wrap;
 }
+
 .barra input {
     background-color: white;
     border: 1px solid #dddddd;
@@ -184,44 +200,51 @@ button:hover {
     font-family: inherit; /* Utiliza la misma fuente del elemento padre */
     cursor: pointer; /* Cursor en forma de manito */
 }
+
 .barra strong {
     /*Este es el estilo de las fechas*/
     color: #094d52;
     font-weight: 600;
     font-size: 13px;
 }
+
 main {
     /*crea una caja que va a contener todo lo primordial*/
     width: 92%; /* Ocupa el 92% del ancho disponible */
     max-width: 1450px; /* Limita el ancho máximo */
     margin: 30px auto; /* Margen superior e inferior y centrado horizontal */
 }
-h1 {
+
+main h1 {
     /*el estilo del registro de actividades*/
     color: #094d52;
     font-size: 30px;
-    font-weight: 700;/*negrilla la letra*/
-    margin: 0 0 8px 0;/*pone el margen inferior a 8 px de distancia y los demas a 0*/
+    font-weight: 700; /*negrilla la letra*/
+    margin: 0 0 8px 0; /*pone el margen inferior a 8 px de distancia y los demas a 0*/
 }
+
 .intro {
     color: #666666;
     font-size: 15px;
     line-height: 1.5; /* Separación entre las líneas del texto */
-    max-width: 500px;/*limita el ancho de el texto*/
+    max-width: 500px; /*limita el ancho de el texto*/
     margin-bottom: 16px;
 }
+
 .paneles {
     display: grid; /* Crea una distribución mediante columnas */
     grid-template-columns: 310px minmax(0, 1fr); /* Primera columna fija y segunda flexible */
     gap: 16px;
     align-items: stretch; /* Los dos paneles tendrán la misma altura */
 }
+
 .panel {
     background-color: white;
     border: 1px solid #dddddd;
     border-radius: 12px;
     padding: 20px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08); /* Sombra suave */
+    min-width: 0;
 }
 
 .panel h2 {
@@ -230,17 +253,29 @@ h1 {
     margin-top: 0;
     margin-bottom: 16px;
 }
+
+.panel form {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+}
+
 fieldset {
     /*elimina valores predeterminados de la etiqueta*/
     border: none;
     padding: 0;
     margin: 0 0 16px 0;
+    min-width: 0;
 }
+
 legend {
     font-size: 13px;
     font-weight: 600;
     margin-bottom: 6px;
 }
+
 .tipos {
     display: flex;
     gap: 8px;
@@ -251,6 +286,7 @@ legend {
     align-items: center;
     justify-content: center;
     flex: 1; /* Las dos opciones ocupan el mismo ancho */
+    min-width: 0;
     gap: 6px;
     border: 1px solid #dddddd;
     border-radius: 6px;
@@ -258,12 +294,19 @@ legend {
     cursor: pointer;
     font-size: 12px;
 }
+
+.tipos input {
+    flex-shrink: 0;
+    accent-color: #094d52;
+}
+
 .tipos label:has(input:checked) {
     /*si la opcion checked del input se selecciona se cambia el fondo de color*/
     background-color: #e5f0f1;
     border-color: #094d52;
     color: #094d52;
 }
+
 .campo {
     display: flex;
     flex-direction: column; /* Organiza los elementos verticalmente */
@@ -274,4 +317,278 @@ legend {
 .campo label {
     font-size: 13px;
     font-weight: 600;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    background-color: white;
+    font-size: 13px;
+    color: #252525;
+    font-family: inherit;
+}
+
+.campo input:focus,
+.campo select:focus,
+.barra input:focus {
+    border-color: #094d52;
+    outline: 2px solid #c5dfe0;
+}
+
+.horas {
+    display: grid; /* Distribuye las horas en columnas */
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* Dos columnas del mismo tamaño */
+    gap: 12px;
+}
+
+.horas div {
+    display: flex;
+    flex-direction: column; /*pone la etiqueta encima*/
+    gap: 6px;
+    min-width: 0;
+}
+
+.horas input {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 4px;
+}
+
+.duracion {
+    font-size: 12px;
+    color: #666666;
+    margin: 0 0 6px 0;
+}
+
+.panel form button.item,
+.guardar {
+    background-color: #094d52;
+    color: white;
+}
+
+.panel form button.item:hover,
+.guardar:hover {
+    background-color: #126b72;
+    color: white;
+}
+
+.agenda {
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.semana {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(90px, 1fr));
+    gap: 8px;
+}
+
+.dia {
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    padding: 6px;
+    min-height: 160px;
+}
+
+.dia h3 {
+    font-size: 12px;
+    margin: 0 0 8px 0;
+}
+
+.evento {
+    padding: 6px; /* Espacio interior */
+    margin-bottom: 5px; /* Separación entre actividades */
+    border-radius: 5px; /* Esquinas redondeadas */
+    border-left: 3px solid transparent; /* Borde izquierdo */
+    font-size: 11px; /* Tamaño del texto */
+    line-height: 1.4; /* Separación entre líneas */
+    overflow-wrap: anywhere; /* Evita que un texto largo se salga del contenedor */
+}
+
+.evento strong {
+    display: block;
+}
+
+.evento span {
+    display: block;
+}
+
+.evento.planificado {
+    background-color: #e5f0f1;
+    border-left: 3px solid #094d52;
+}
+
+.evento.realizado {
+    background-color: #faf0db;
+    border-left: 3px solid #be9038;
+}
+
+.listado {
+    margin-top: 16px;
+}
+
+.filtros {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.filtros div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.filtros label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.filtros input,
+.filtros select {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    background-color: white;
+    font-size: 13px;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th {
+    text-align: left;
+    padding: 12px 8px;
+    color: #666666;
+    font-weight: 600;
+    border-bottom: 2px solid #dddddd;
+}
+
+td {
+    padding: 12px 8px;
+    border-bottom: 1px solid #dddddd;
+    vertical-align: middle;
+}
+
+td small {
+    display: block;
+    color: #777777;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+tbody tr:hover {
+    background-color: #f5f9f9;
+}
+
+.etiqueta {
+    display: inline-block;
+    background-color: #e5f0f1;
+    color: #094d52;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+td button {
+    padding: 8px 16px;
+    font-size: 12px;
+}
+
+.eliminar {
+    border: none;
+    background-color: transparent;
+    color: #777777;
+    font-size: 18px;
+    padding: 5px;
+}
+
+.eliminar:hover {
+    background-color: transparent;
+    color: red;
+}
+
+footer {
+    text-align: center;
+    color: #777777;
+    font-size: 12px;
+    padding: 40px 15px;
+    margin-top: 30px;
+}
+
+@media (max-width: 1023px) {
+    header {
+        gap: 15px;
+    }
+
+    nav {
+        gap: 8px;
+    }
+
+    main {
+        width: 95%;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px;
+    }
+
+    nav {
+        gap: 5px;
+    }
+
+    .item {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .barra {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .acciones {
+        margin-left: 0;
+        flex-wrap: wrap;
+    }
+
+    .paneles {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    main h1 {
+        font-size: 24px;
+    }
+
+    .filtros {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        min-width: 750px;
+    }
 }

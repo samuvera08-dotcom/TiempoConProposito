@@ -2,36 +2,36 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Actividades</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-<div class="headnav">
-        <img src="img/icono reloj.png" alt="" class="icono">
-        <div class="texto">
-            <h1 class="titulo">Tiempo con Propósito</h1>
-            <p class="subtitulo">Tus 1.440 minutos, con intención</p>
+        <div class="headnav">
+            <img src="img/icono reloj.png" alt="" class="icono">
+            <div class="texto">
+                <h1 class="titulo">Tiempo con Propósito</h1>
+                <p class="subtitulo">Tus 1.440 minutos, con intención</p>
+            </div>
         </div>
-    </div>
-    <nav>
-        <a href="index.html" class="item">1. Presupuesto</a>
-        <a href="" class="item">2. Prioridades</a>
-        <a href="" class="item seleccionado">3. Actividades</a>
-        <a href="" class="item ">4. Auditoría</a>
-        <a href="" class="item ">5. Revisión</a>
-        <a href="" class="item ">6. Metodo de estudio</a>
-        <a href="cuenta.php?vista=ingreso" class="item inicio ">Iniciar Sesión</a>
-    </nav>
+        <nav>
+            <a href="index.html" class="item">1. Presupuesto</a>
+            <a href="" class="item">2. Prioridades</a>
+            <a href="" class="item seleccionado">3. Actividades</a>
+            <a href="" class="item">4. Auditoría</a>
+            <a href="" class="item">5. Revisión</a>
+            <a href="" class="item">6. Metodo de estudio</a>
+            <a href="cuenta.php?vista=ingreso" class="item inicio">Iniciar Sesión</a>
+        </nav>
     </header>
-     <div class="barra">
+    <div class="barra">
         <label for="semana">Semana de referencia</label>
         <input id="semana" type="date" value="2026-11-26">
-            <strong>23/11/2026 – 29/11/2026</strong>
+        <strong>23/11/2026 – 29/11/2026</strong>
         <div class="acciones">
-             <button type="button">Cargar datos de ejemplo</button>
-             <button type="button">Borrar todo</button>
+            <button type="button">Cargar datos de ejemplo</button>
+            <button type="button">Borrar todo</button>
         </div>
     </div>
 <main>
@@ -39,17 +39,220 @@
     <p class="intro">Planifica bloques antes y registra lo que hiciste después. Así podrás comparar en la revisión.</p>
     <div class="paneles">
         <section class="panel">
-        <h2>Nueva actividad</h2>
+            <h2>Nueva actividad</h2>
             <form>
                 <fieldset><legend>Tipo</legend>
-                <div class="tipos"><label><input type="radio" name="tipo" checked>Bloque planificado</label><label><input type="radio" name="tipo"> Actividad realizada</label></div></fieldset>
+                    <div class="tipos"><label><input type="radio" name="tipo" checked>Bloque planificado</label><label><input type="radio" name="tipo"> Actividad realizada</label></div>
+                </fieldset>
                 <div class="campo"><label for="nombre">Nombre *</label><input id="nombre" type="text" required></div>
-                <div class="campo"><label for="fecha"a>Fecha</label><input id="fecha" type="date" required></div>
+                <div class="campo"><label for="fecha">Fecha</label><input id="fecha" type="date" required></div>
+                <div class="horas campo"><div><label for="inicio">Inicio</label><input id="inicio" type="time" required></div><div><label for="fin">Final</label><input id="fin" type="time" required></div></div>
+                <p class="duracion">Duracion: —</p>
+                <div class="campo"><label for="categoria">Categoría</label><select id="categoria"><option>Selecciona...</option><option>Académica</option><option>Salud</option><option>Ocio</option><option>Familiar</option><option>Personal</option></select></div>
+                <div class="campo"><label for="prioridad">Prioridad asociada</label><select id="prioridad"><option>Ninguna</option><option>Proyecto Front-End</option><option>Hacer ejercicio</option><option>Leer 1 libro</option></select></div>
+                <button class="item" type="button">Guardar</button>
             </form>
         </section>
-
+        <section class="panel agenda">
+            <h2>Agenda de la semana</h2>
+            <div class="semana">
+                <div class="dia"><h3>Lun 23</h3>
+                    <div class="evento planificado"><strong>18:00–20:00</strong><span>Maquetar HTML</span></div>
+                    <div class="evento realizado"><strong>18:30–20:00</strong><span>Maquetar HTML</span></div>
+                    <div class="evento realizado"><strong>21:00–22:30</strong><span>Redes sociales</span></div>
+                </div>
+                <div class="dia"><h3>Mar 24</h3>
+                    <div class="evento planificado"><strong>07:00–08:00</strong><span>Gimnasio</span></div>
+                    <div class="evento realizado"><strong>07:00–08:00</strong><span>Gimnasio</span></div>
+                    <div class="evento realizado"><strong>22:00–23:30</strong><span>Redes sociales</span></div>
+                </div>
+                <div class="dia"><h3>Mié 25</h3>
+                    <div class="evento planificado"><strong>18:00–20:00</strong><span>Estilos CSS</span></div>
+                    <div class="evento realizado"><strong>18:00–19:00</strong><span>Estilos CSS</span></div>
+                    <div class="evento realizado"><strong>21:30–23:00</strong><span>Redes sociales</span></div>
+                </div>
+                <div class="dia"><h3>Jue 26</h3>
+                    <div class="evento planificado"><strong>07:00–08:00</strong><span>Gimnasio</span></div>
+                    <div class="evento realizado"><strong>20:00–22:00</strong><span>Series</span></div>
+                </div>
+                <div class="dia"><h3>Vie 27</h3>
+                    <div class="evento planificado"><strong>18:00–21:00</strong><span>Lógica JavaScript</span></div>
+                    <div class="evento realizado"><strong>20:00–21:00</strong><span>Cena familiar</span></div>
+                </div>
+                <div class="dia"><h3>Sáb 28</h3>
+                    <div class="evento planificado"><strong>10:00–11:00</strong><span>Lectura</span></div>
+                </div>
+                <div class="dia"><h3>Dom 29</h3>
+                </div>
+            </div>
+        </section>
     </div>
+    <section class="panel listado">
+        <h2>Listado</h2>
+        <div class="filtros">
+            <div><label for="filtro-tipo">Tipo</label><select id="filtro-tipo"><option>Todos</option><option>Planificado</option><option>Realizado</option></select></div>
+            <div><label for="filtro-categoria">Categoría</label><select id="filtro-categoria"><option>Todas</option><option>Académica</option><option>Salud</option><option>Ocio</option><option>Familiar</option><option>Personal</option></select></div>
+            <div><label for="buscar">Buscar</label><input id="buscar" type="search" placeholder="Nombre..."></div>
+        </div>
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Horario</th>
+                        <th>Actividad</th>
+                        <th>Categoría</th>
+                        <th>Tipo</th>
+                        <th>Min</th>
+        
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>23/11/2026</td>
+                        <td>18:00–20:00</td>
+                        <td>Maquetar HTML<small>↳ Proyecto Front-End</small></td>
+                        <td><span class="etiqueta">Académica</span></td>
+                        <td>Planificado</td>
+                        <td>120</td>
+                        <td><button type="button">Editar</button></td>
+                        <td><button class="eliminar" type="button">×</button></td>
+                    </tr>
+                    <tr>
+                        <td>23/11/2026</td>
+                        <td>18:30–20:00</td>
+                        <td>Maquetar HTML<small>↳ Proyecto Front-End</small></td>
+                        <td><span class="etiqueta">Académica</span></td>
+                        <td>Realizado</td>
+                        <td>90</td>
+                        <td><button type="button">Editar</button></td>
+                        <td><button class="eliminar" type="button">×</button></td>
+                    </tr>
+                    <tr>
+                        <td>23/11/2026</td>
+                        <td>21:00–22:30</td>
+                        <td>Redes sociales</td>
+                        <td><span class="etiqueta">Ocio</span></td>
+                        <td>Realizado</td>
+                        <td>90</td>
+                        <td><button type="button">Editar</button></td>
+                        <td><button class="eliminar" type="button">×</button></td>
+                    </tr>
+                    <tr>
+                        <td>24/11/2026</td>
+                        <td>07:00–08:00</td>
+                        <td>Gimnasio<small>↳ Hacer ejercicio</small></td>
+                        <td><span class="etiqueta">Salud</span></td>
+                        <td>Planificado</td>
+                        <td>60</td>
+                        <td><button type="button">Editar</button></td>
+                        <td><button class="eliminar" type="button">×</button></td>
+                    </tr>
+                    <tr>
+                        <td>24/11/2026</td>
+                        <td>07:00–08:00</td>
+                        <td>Gimnasio<small>↳ Hacer ejercicio</small></td>
+                        <td><span class="etiqueta">Salud</span></td>
+                        <td>Realizado</td>
+                        <td>60</td>
+                        <td><button type="button">Editar</button></td>
+                        <td><button class="eliminar" type="button">×</button></td>
+                    </tr>
+                    <tr>
+                        <td>24/11/2026</td>
+                        <td>22:00–23:30</td>
+                        <td>Redes sociales</td>
+                        <td><span class="etiqueta">Ocio</span></td>
+                        <td>Realizado</td>
+                        <td>90</td>
+                        <td><button type="button">Editar</button></td>
+                        <td><button class="eliminar" type="button">×</button></td>
+                    </tr>
+                    <tr>
+                        <td>25/11/2026</td>
+                        <td>18:00–20:00</td>
+                        <td>Estilos CSS<small>↳ Proyecto Front-End</small></td>
+                        <td><span class="etiqueta">Académica</span></td>
+                        <td>Planificado</td>
+                        <td>120</td>
+                        <td><button type="button">Editar</button></td>
+                        <td><button class="eliminar" type="button">×</button></td>
+                    </tr>
+                    <tr>
+                        <td>25/11/2026</td>
+                        <td>18:00–19:00</td>
+                        <td>Estilos CSS<small>↳ Proyecto Front-End</small></td>
+                        <td><span class="etiqueta">Académica</span></td>
+                        <td>Realizado</td>
+                        <td>60</td>
+                        <td><button type="button">Editar</button></td>
+                        <td><button class="eliminar" type="button">×</button></td>
+                    </tr>
+                    <tr>
+                        <td>25/11/2026</td>
+                        <td>21:30–23:00</td>
+                        <td>Redes sociales</td>
+                        <td><span class="etiqueta">Ocio</span></td>
+                        <td>Realizado</td>
+                        <td>90</td>
+                        <td><button type="button">Editar</button></td>
+                        <td><button class="eliminar" type="button">×</button></td>
+                    </tr>
+                    <tr>
+                        <td>26/11/2026</td>
+                        <td>07:00–08:00</td>
+                        <td>Gimnasio<small>↳ Hacer ejercicio</small></td>
+                        <td><span class="etiqueta">Salud</span></td>
+                        <td>Planificado</td>
+                        <td>60</td>
+                        <td><button type="button">Editar</button></td>
+                        <td><button class="eliminar" type="button">×</button></td>
+                    </tr>
+                    <tr>
+                        <td>26/11/2026</td>
+                        <td>20:00–22:00</td>
+                        <td>Series</td>
+                        <td><span class="etiqueta">Ocio</span></td>
+                        <td>Realizado</td>
+                        <td>120</td>
+                        <td><button type="button">Editar</button></td>
+                        <td><button class="eliminar" type="button">×</button></td>
+                    </tr>
+                    <tr>
+                        <td>27/11/2026</td>
+                        <td>18:00–21:00</td>
+                        <td>Lógica JavaScript<small>↳ Proyecto Front-End</small></td>
+                        <td><span class="etiqueta">Académica</span></td>
+                        <td>Planificado</td>
+                        <td>180</td>
+                        <td><button type="button">Editar</button></td>
+                        <td><button class="eliminar" type="button">×</button></td>
+                    </tr>
+                    <tr>
+                        <td>27/11/2026</td>
+                        <td>20:00–21:00</td>
+                        <td>Cena familiar</td>
+                        <td><span class="etiqueta">Familiar</span></td>
+                        <td>Realizado</td>
+                        <td>60</td>
+                        <td><button type="button">Editar</button></td>
+                        <td><button class="eliminar" type="button">×</button></td>
+                    </tr>
+                    <tr>
+                        <td>28/11/2026</td>
+                        <td>10:00–11:00</td>
+                        <td>Lectura<small>↳ Leer 1 libro</small></td>
+                        <td><span class="etiqueta">Personal</span></td>
+                        <td>Planificado</td>
+                        <td>60</td>
+                        <td><button type="button">Editar</button></td>
+                        <td><button class="eliminar" type="button">×</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
 </main>
-<footer></footer>
+<footer><h4> Tiempo con proposito - Proyecto Front-End</h4><h4>Felipe gonzalez Samuel Vera</h4><h4>Nicolas Fernandez Laura Benavides Matias Nuñes</h4></footer>
 </body>
 </html>

@@ -10,28 +10,28 @@ header{
     background-color: #094d52;
     color: #ffffff;
    
-    /* Espaciado interno: 14px arriba/abajo y 28px izquierda/derecha */
+    /*espaciado interno 14px arriba/abajo y 28px izquierda/derecha */
     padding: 14px 28px;
     display: flex;
     align-items: center;
-    /* Empuja .marca a la izquierda y nav a la derecha */
+    /*empuja .marca a la izquierda y nav a la derecha */
     justify-content: space-between;
     gap: 30px;
-    /* Permite que los elementos bajen de línea si la pantalla es muy estrecha */
+    /*hace que los elementos bajen de línea si la pantalla es muy estrecha */
     flex-wrap: wrap;
 }
 .headnav{
-    /* Pone la imagen y el div .texto uno al lado del otro */
+    /*pone la imagen y el div .texto uno al lado del otro */
     display: flex;
     align-items: center;
-    /* Separación entre el reloj y el texto */
+    /*separación entre el reloj y el texto */
     gap: 12px;
 }
 .icono {
     
     width: 65px;
     height: 65px;
-    /* Evita que la imagen se deforme */
+    /* evita que la imagen se deform */
     object-fit: contain;
 }
 .titulo {
@@ -46,26 +46,23 @@ header{
     margin-top: 3px;
 }
 nav {
-    /* Alinea todos los enlaces en fila horizontal */
+    /*alinea todos los enlaces en fila horizontal */
     display:flex;
     align-items: center;
     gap: 18px;
-    /* Permite que bajen de línea en pantallas pequeñas */
+    /*permite que bajen de línea en pantallas pequeñas */
     flex-wrap: wrap;
 }
 .item {
-    /* Permite aplicar padding y bordes correctamente a la etiqueta <a> */
-    display: inline-block;
-    
-    /* Elimina el subrayado azul clásico de los enlaces */
+     display: inline-block;
+    /* eimina el subrayado del enlace */
     text-decoration: none;
     color: rgba(255, 255, 255, 0.9);
     font-size: 15px;
-    /* Grosor de letra seminegrita */
     font-weight: 600;
     padding: 8px 16px;
     border-radius: 8px;
-    /* Animación suave al cambiar de color o fondo */
+    /*animación suave al cambiar de color*/
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 .item:hover:not(.activo) {
@@ -183,13 +180,12 @@ textarea, input[type="text"], input[type="number"], input[type="date"] {
 textarea {
     width: 100%;
     padding: 10px;
-    resize: vertical; /* Permite al usuario cambiar la altura del textarea */
-    min-height: 86px; /* Altura mínima para el textarea */
+    resize: vertical; 
+    min-height: 86px; 
 }
 #formularioPrioridad {
     display: grid;
-    gap: 10px; /* Espacio entre los elementos del formulario */
-}
+    gap: 10px; }
 #formularioPrioridad label { 
     margin-top: 2px; 
     font-size: 12px; 
@@ -209,6 +205,7 @@ textarea {
     
     margin-top: 11px;
     padding-bottom: 10px;
+     background-color: #fff;
 
 }
 .titulo-lista{
@@ -227,10 +224,7 @@ textarea {
     font-size: 13px;
     font-weight: 600;
 }
-.lista-prioridades{
-    margin: 0;
-    padding: 0;
-}
+
 .mensaje{
     min-height: 0;
     margin: 5px 0 0;
@@ -242,7 +236,68 @@ main{
 }
 footer { 
     padding: 16px; 
-    color: #5d6a6b; 
+    color: #51595a; 
     text-align: center; 
-    font-size: 15px; }
+    font-size: 15px; 
+    background-color:#dee7e7;
+}
+.lista-prioridades {
+    padding: 0;
+    list-style: none;
+    margin: 0;
+}
+
+.fila-prioridad {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e1e3e0;
+}
+
+.prioridad-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.prioridad-info strong {
+    font-size: 13px;
+}
+
+.prioridad-info span {
+    color: #5f686a;
+    font-size: 12px;
+}
+
+
+.lista-prioridades li {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e1e3e0;
+}
+
+/*manda el botón hacia la derecha */
+.lista-prioridades li button:first-of-type {
+    margin-left: auto;
+}
+
+/*evita que los botones de la lista ocupen todo el ancho */
+.lista-prioridades li button {
+    width: auto;
+    min-width: 90px;
+    margin-top: 0;
+    padding: 8px 12px;
+    border: 1px solid #77918f;
+    border-radius: 7px;
+    color: #245858;
+    background-color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+
     

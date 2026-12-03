@@ -1,0 +1,171 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+header{
+   
+    background-color: #094d52;
+    color: #ffffff;
+   
+    /* Espaciado interno: 14px arriba/abajo y 28px izquierda/derecha */
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    /* Empuja .marca a la izquierda y nav a la derecha */
+    justify-content: space-between;
+    gap: 30px;
+    /* Permite que los elementos bajen de línea si la pantalla es muy estrecha */
+    flex-wrap: wrap;
+}
+.headnav{
+    /* Pone la imagen y el div .texto uno al lado del otro */
+    display: flex;
+    align-items: center;
+    /* Separación entre el reloj y el texto */
+    gap: 12px;
+}
+.icono {
+    
+    width: 65px;
+    height: 65px;
+    /* Evita que la imagen se deforme */
+    object-fit: contain;
+}
+.titulo {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.subtitulo {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: 3px;
+}
+nav {
+    /* Alinea todos los enlaces en fila horizontal */
+    display:flex;
+    align-items: center;
+    gap: 18px;
+    /* Permite que bajen de línea en pantallas pequeñas */
+    flex-wrap: wrap;
+}
+.item {
+    /* Permite aplicar padding y bordes correctamente a la etiqueta <a> */
+    display: inline-block;
+    
+    /* Elimina el subrayado azul clásico de los enlaces */
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 15px;
+    /* Grosor de letra seminegrita */
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 8px;
+    /* Animación suave al cambiar de color o fondo */
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.item:hover:not(.activo) {
+    background-color: rgba(252, 255, 255, 0.85);
+    color: #094d52;
+    
+}.item.seleccionado{
+    background-color: rgba(255,255, 255, 0.85);
+    color: #094d52;
+}
+.item.inicio{
+    border:1px solid #ffffff;
+}
+.cajabody{
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+form{
+    justify-content: center;
+    align-items: center;
+    background: #ffffff;
+    width: 400px;
+    padding: 28px;
+    border: 1px solid#094d52;
+    
+    border-radius: 5px;
+    
+}
+.tituloinicio{
+    font-size: 35px;
+    
+    color: #094d52;
+    align-items:center ;
+    justify-content: center;
+    display: flex;
+}
+.subtituloInicio{
+    font-size: 17px;
+    margin-bottom: 10px;
+    align-items:center ;
+    justify-content: center;
+    display: flex;
+}
+
+form input[type="email"],form input[type="password"], form input[type= "text"]{
+    width: 100%;
+    padding: 11px;
+    margin: 7px 0;
+    border: 1px solid grey;
+    border-radius: 8px;
+    outline: none;
+    background: #7a787852;
+}
+body{
+  background-color: #dcebeb;  
+}
+button{
+    width: 100%;
+    padding: 12px;
+    margin-top: 25px;
+    background-color: #094d52;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    
+    
+}
+.olvide{
+    color: #094d52;
+    font-weight: 500;
+    text-decoration: none;
+    text-decoration: underline;
+    align-self: flex-end;
+}
+.imgUsu{
+    width: 30%;
+    height: 40%;
+    align-items: center;
+    display: block;
+    justify-content: center;
+    margin: auto;
+}
+
+.cuenta { width: min(94%, 60rem); margin: 3rem auto; }
+.cuenta form, .aviso { width: min(100%, 27rem); margin: 1rem auto; }
+.cuenta h1, .cuenta h2, .resumen dd { color: #094d52; }
+.cuenta h1 { margin-bottom: 1rem; }
+.cuenta label, .cuenta .olvide { display: block; margin-top: 1rem; }
+.cuenta input:focus-visible { outline: 2px solid #094d52; }
+.aviso, .resumen, .metricas div { padding: 1.25rem; background: white; border-radius: .5rem; }
+.aviso code { display: block; margin-top: 1rem; overflow-wrap: anywhere; }
+.metricas { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.metricas div { background: #edf5f4; }
+.metricas dd { font-size: 2rem; font-weight: 700; }
+.salida { width: auto; padding: 0; background: transparent; border: 0; }
+.salida button { margin: 0; }
+button { cursor: pointer; }
+

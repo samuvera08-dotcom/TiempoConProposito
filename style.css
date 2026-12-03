@@ -165,3 +165,105 @@ button{
 .salida { width: auto; padding: 0; background: transparent; border: 0; }
 .salida button { margin: 0; }
 button { cursor: pointer; }
+.barra{
+    background-color: #7da9ac;
+    color: #000000;
+    padding: 14px 30px 14px 28px;
+    display: flex;
+    align-items: center;
+    gap: 8px 16px;
+    flex-wrap: wrap;
+}
+.acciones-barra {
+    margin-left: auto;
+}
+.acciones-barra button {
+    margin-top: 0;
+}
+.titulo-presupuesto {
+    margin: 30px 28px 6px;
+    color: #094d52;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+.formulario {
+    margin: 0 28px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+.formulario form {
+    width: 100%;
+}
+@media (max-width: 600px) {
+    .formulario {
+        grid-template-columns: 1fr;
+    }
+}
+.formulario fieldset {
+    border: 0;
+    min-width: 0;
+}
+.saldo-disponible {
+    background-color: #094d52;
+    color: #ffffff;
+    padding: 28px;
+    border-radius: 8px;
+}
+.titulo-saldo {
+    font-size: 19px;
+    font-weight: 700;
+}
+.saldo-minutos {
+    margin-top: 8px;
+    font-size: 2rem;
+    font-weight: 700;
+}
+.barra-saldo {
+    display: flex;
+    height: 8px;
+    margin: 16px 0;
+}
+.saldo-sueno {
+    width: 29.17%;
+    background-color: #7da9ac;
+    border-radius: 8px 0 0 8px;
+}
+.saldo-compromisos {
+    width: 43.75%;
+    background-color: #efb64a;
+}
+.saldo-libre {
+    width: 27.08%;
+    background-color: #ffffff;
+    border-radius: 0 8px 8px 0;
+}
+.detalle-saldo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    font-size: 13px;
+}
+.calendario {
+    padding: 8px 16px;
+    background-color: #ffffff;
+    color: #094d52;
+    color-scheme: light;
+    font-size: 15px;
+    font-weight: 600;
+    border: 0;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.calendario:hover {
+    background-color: #094d52;
+    color: #ffffff;
+    color-scheme: dark;
+}
+.subtitulo-presupuesto {
+    margin: 0 28px 20px;
+    color: #094d52;
+    font-size: 16px;
+    font-weight: 1500;
+}

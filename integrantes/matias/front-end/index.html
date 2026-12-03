@@ -35,7 +35,37 @@
 </div>
 <h1 class="titulo-presupuesto">Perfil y presupuesto diario</h1>
 <p class="subtitulo-presupuesto">todos tenemos 1.440 minutos al día, pero no todos los utilizan de la misma manera.</p>
+<section class="formulario">
+   <form>
+    <fieldset>
+        <legend> tu Perfil</legend>
 
+    <label for="nombre">Nombre:</label>
+    <input type="text" id="nombre" name="nombre" required>
+    <label for="perfil">perfil:</label>
+    <input type="text" id="perfil" name="perfil" required>
+   <label for="horas de sueño">horas de sueño al dia:</label>
+   <input type="text" id="horas de sueño" name="horas de sueño" required>
+
+    </fieldset>
+   </form>
+    <!-- Cuadro verde de saldo disponible -->
+    <div class="saldo-disponible">
+        <p class="titulo-saldo">Saldo disponible hoy</p>
+        <p class="saldo-minutos">390 min</p>
+        <p>6 h 30 min</p>
+        <div class="barra-saldo">
+            <div class="saldo-sueno"></div>
+            <div class="saldo-compromisos"></div>
+            <div class="saldo-libre"></div>
+        </div>
+        <div class="detalle-saldo">
+            <p> Sueño 420 min</p>
+            <p> Compromisos 630 min</p>
+            <p> Libre 390 min</p>
+        </div>
+    </div>
+</section>
 
 </body>
 </html>

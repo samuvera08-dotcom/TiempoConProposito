@@ -1,4 +1,5 @@
 * {
+    /*etiqueta universal que le da forma a todo el html*/
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -6,7 +7,7 @@
 }
 
 header{
-   
+    /*lo ponemos sin punto porque va a modificar una etiqueta completa*/
     background-color: #094d52;
     color: #ffffff;
    
@@ -126,16 +127,22 @@ form input[type="email"],form input[type="password"], form input[type= "text"]{
 body{
   background-color: #dcebeb;  
 }
-button{
-    width: 100%;
-    padding: 12px;
-    margin-top: 25px;
+button {
     background-color: transparent;
-    font-size: 15px;
-    font-weight: 600;
+    color: #094d52;
+    border: 1px solid #094d52;
     border-radius: 8px;
-    border-color: #094d52;
-    
+    padding: 10px 16px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.2s; /* Transición suave */
+}
+
+button:hover {
+    /*cambia el color al pasar el mouse*/
+    background-color: #094d52;
+    color: white;
 }
 .olvide{
     color: #094d52;
@@ -156,9 +163,9 @@ button{
     /*le da forma a la barra que contiene el calendario y demas items*/
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 15px;/*separa los items*/
     background-color: #80c0c5;
-    padding: 8px 16px;
+    padding: 8px 16px;/*distancia entre el borde y el texto*/
     font-size: 13px;
 }
 .acciones{
@@ -169,11 +176,11 @@ button{
     
 }
 .barra input {
-    background-color: white; /* Fondo blanco */
-    border: 1px solid #dddddd; /* Borde gris claro */
-    border-radius: 6px; /* Esquinas redondeadas */
+    background-color: white;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
     padding: 10px; /* Distancia entre el texto y el borde */
-    font-size: 14px; /* Tamaño del texto */
+    font-size: 14px;
     font-family: inherit; /* Utiliza la misma fuente del elemento padre */
     cursor: pointer; /* Cursor en forma de manito */
 }
@@ -182,4 +189,89 @@ button{
     color: #094d52;
     font-weight: 600;
     font-size: 13px;
+}
+main {
+    /*crea una caja que va a contener todo lo primordial*/
+    width: 92%; /* Ocupa el 92% del ancho disponible */
+    max-width: 1450px; /* Limita el ancho máximo */
+    margin: 30px auto; /* Margen superior e inferior y centrado horizontal */
+}
+h1 {
+    /*el estilo del registro de actividades*/
+    color: #094d52;
+    font-size: 30px;
+    font-weight: 700;/*negrilla la letra*/
+    margin: 0 0 8px 0;/*pone el margen inferior a 8 px de distancia y los demas a 0*/
+}
+.intro {
+    color: #666666;
+    font-size: 15px;
+    line-height: 1.5; /* Separación entre las líneas del texto */
+    max-width: 500px;/*limita el ancho de el texto*/
+    margin-bottom: 16px;
+}
+.paneles {
+    display: grid; /* Crea una distribución mediante columnas */
+    grid-template-columns: 310px minmax(0, 1fr); /* Primera columna fija y segunda flexible */
+    gap: 16px;
+    align-items: stretch; /* Los dos paneles tendrán la misma altura */
+}
+.panel {
+    background-color: white;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08); /* Sombra suave */
+}
+
+.panel h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+fieldset {
+    /*elimina valores predeterminados de la etiqueta*/
+    border: none;
+    padding: 0;
+    margin: 0 0 16px 0;
+}
+legend {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+.tipos {
+    display: flex;
+    gap: 8px;
+}
+
+.tipos label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1; /* Las dos opciones ocupan el mismo ancho */
+    gap: 6px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    padding: 10px 8px;
+    cursor: pointer;
+    font-size: 12px;
+}
+.tipos label:has(input:checked) {
+    /*si la opcion checked del input se selecciona se cambia el fondo de color*/
+    background-color: #e5f0f1;
+    border-color: #094d52;
+    color: #094d52;
+}
+.campo {
+    display: flex;
+    flex-direction: column; /* Organiza los elementos verticalmente */
+    gap: 6px;
+    margin-bottom: 28px;
+}
+
+.campo label {
+    font-size: 13px;
+    font-weight: 600;
 }

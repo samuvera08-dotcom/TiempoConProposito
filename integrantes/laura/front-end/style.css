@@ -142,7 +142,7 @@ button{
 .inicio h1{
     margin: 0 0 5px;
     color: #094d52;
-    font-size: px;
+    font-size: 24px;
 }
 .inicio p{
    max-width: 570px;
@@ -297,6 +297,28 @@ footer {
     background-color: #fff;
     font-size: 12px;
     cursor: pointer;
+}
+
+ @media (min-width: 600px) and (max-width: 1024px) {
+    *{
+       margin:0;
+       
+    }
+    .contenido{
+        padding: 0 20px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+
+    .contenido{
+        padding: 10px 25px;
+    }
+    
+
+    
 }
 
 

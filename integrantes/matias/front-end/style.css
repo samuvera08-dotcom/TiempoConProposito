@@ -1,3 +1,4 @@
+/* Aplica una base común a todos los elementos. Quita márgenes y rellenos predeterminados. Con border-box, el ancho incluye el relleno y el borde. La lista de fuentes usa la primera disponible en el dispositivo. */
 * {
     margin: 0;
     padding: 0;
@@ -5,6 +6,7 @@
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
+/* Define la cabecera verde con texto blanco. Flexbox centra verticalmente la marca y la navegación, reparte el espacio entre ellas y permite que pasen a otra fila si falta espacio. */
 header{
    
     background-color: #094d52;
@@ -20,6 +22,7 @@ header{
     /* Permite que los elementos bajen de línea si la pantalla es muy estrecha */
     flex-wrap: wrap;
 }
+/* Agrupa el icono y los textos de la marca en una fila. Los centra verticalmente y deja 12 px entre ellos. */
 .headnav{
     /* Pone la imagen y el div .texto uno al lado del otro */
     display: flex;
@@ -27,6 +30,7 @@ header{
     /* Separación entre el reloj y el texto */
     gap: 12px;
 }
+/* Reserva un cuadro de 65 × 65 px para el reloj. object-fit: contain ajusta la imagen dentro del cuadro y conserva su proporción. */
 .icono {
     
     width: 65px;
@@ -34,17 +38,20 @@ header{
     /* Evita que la imagen se deforme */
     object-fit: contain;
 }
+/* Da al nombre del sitio un tamaño de 19 px y peso 700. El interlineado equivale a 1,2 veces el tamaño de la letra. */
 .titulo {
     font-size: 19px;
     font-weight: 700;
     line-height: 1.2;
 }
 
+/* Estiliza la frase bajo el nombre del sitio con letra más pequeña y blanco al 85 % de opacidad. El margen superior separa ambas líneas. */
 .subtitulo {
     font-size: 15px;
     color: rgba(255, 255, 255, 0.85);
     margin-top: 3px;
 }
+/* Distribuye los enlaces en fila, los centra verticalmente y deja 18 px de separación. Al reducirse el espacio pueden pasar a la siguiente fila. */
 nav {
     /* Alinea todos los enlaces en fila horizontal */
     display:flex;
@@ -53,6 +60,7 @@ nav {
     /* Permite que bajen de línea en pantallas pequeñas */
     flex-wrap: wrap;
 }
+/* Da a los enlaces del menú una zona pulsable con relleno, esquinas redondeadas y texto seminegrita. Los colores de fondo y texto cambian gradualmente en 0,2 s. */
 .item {
     /* Permite aplicar padding y bordes correctamente a la etiqueta <a> */
     display: inline-block;
@@ -68,14 +76,17 @@ nav {
     /* Animación suave al cambiar de color o fondo */
     transition: background-color 0.2s ease, color 0.2s ease;
 }
+/* Al colocar el cursor sobre un enlace sin la clase activo, aplica fondo casi blanco y texto verde. Usa la transición definida en item. */
 .item:hover:not(.activo) {
     background-color: rgba(252, 249, 249, 0.993);
     color: #094d52;
     
 }
+/* Añade un borde blanco al enlace de inicio de sesión. El selector exige que el mismo elemento tenga las clases item e inicio. */
 .item.inicio{
     border:1px solid #ffffff;
 }
+/* Reserva al menos el 80 % de la altura visible y centra sus hijos en ambos ejes mediante Flexbox. */
 .cajabody{
     min-height: 80vh;
     display: flex;
@@ -83,6 +94,7 @@ nav {
     align-items: center;
 
 }
+/* Define la tarjeta base de los formularios con fondo blanco, ancho de 400 px, relleno de 28 px y borde verde redondeado. Las reglas más específicas pueden ajustar el ancho. Las propiedades de alineación requieren un contexto compatible para surtir efecto. */
 form{
     justify-content: center;
     align-items: center;
@@ -94,6 +106,7 @@ form{
     border-radius: 5px;
     
 }
+/* Presenta el título del acceso en verde y a 35 px. El título actúa como contenedor flex para centrar su contenido. */
 .tituloinicio{
     font-size: 35px;
     
@@ -102,6 +115,7 @@ form{
     justify-content: center;
     display: flex;
 }
+/* Centra el subtítulo del acceso con Flexbox, fija una letra de 17 px y deja 10 px debajo antes del siguiente elemento. */
 .subtituloInicio{
     font-size: 17px;
     margin-bottom: 10px;
@@ -110,6 +124,7 @@ form{
     display: flex;
 }
 
+/* Aplica un estilo común a los campos de correo, contraseña y texto dentro de formularios. Ocupan todo el ancho y llevan fondo gris translúcido, borde redondeado y relleno. outline: none suprime el contorno nativo. */
 form input[type="email"],form input[type="password"], form input[type= "text"]{
     width: 100%;
     padding: 11px;
@@ -119,9 +134,11 @@ form input[type="email"],form input[type="password"], form input[type= "text"]{
     outline: none;
     background: #7a787852;
 }
+/* Pone un fondo verde claro en el cuerpo de la página, visible alrededor de las tarjetas y secciones. */
 body{
   background-color: #dcebeb;  
 }
+/* Define el estilo base de los botones. Ocupan todo el ancho disponible, tienen 25 px de margen arriba y muestran texto blanco seminegrita sobre verde oscuro. Algunas reglas posteriores ajustan sus márgenes o ancho. */
 button{
     width: 100%;
     padding: 12px;
@@ -135,6 +152,7 @@ button{
     
     
 }
+/* Aplica verde, peso medio y subrayado al enlace de recuperación. La última declaración de text-decoration prevalece. align-self lo lleva al final del eje transversal cuando participa en un contenedor flex. */
 .olvide{
     color: #094d52;
     font-weight: 500;
@@ -142,6 +160,7 @@ button{
     text-decoration: underline;
     align-self: flex-end;
 }
+/* Dimensiona la imagen de usuario con porcentajes respecto a su contenedor. display: block y el margen automático la centran horizontalmente si sobra espacio. El alto porcentual depende de la altura disponible del contenedor. */
 .imgUsu{
     width: 30%;
     height: 40%;
@@ -151,20 +170,94 @@ button{
     margin: auto;
 }
 
-.cuenta { width: min(94%, 60rem); margin: 3rem auto; }
-.cuenta form, .aviso { width: min(100%, 27rem); margin: 1rem auto; }
-.cuenta h1, .cuenta h2, .resumen dd { color: #094d52; }
-.cuenta h1 { margin-bottom: 1rem; }
-.cuenta label, .cuenta .olvide { display: block; margin-top: 1rem; }
-.cuenta input:focus-visible { outline: 2px solid #094d52; }
-.aviso, .resumen, .metricas div { padding: 1.25rem; background: white; border-radius: .5rem; }
-.aviso code { display: block; margin-top: 1rem; overflow-wrap: anywhere; }
-.metricas { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
-.metricas div { background: #edf5f4; }
-.metricas dd { font-size: 2rem; font-weight: 700; }
-.salida { width: auto; padding: 0; background: transparent; border: 0; }
-.salida button { margin: 0; }
+/* Cuenta y campos del formulario */
+
+/* Centra el área de cuenta y limita su ancho al menor valor entre el 94 % del contenedor y 960 px. Deja 48 px arriba y abajo. */
+.cuenta {
+    width: min(94%, 960px);
+    margin: 48px auto;
+}
+
+/* Limita a 432 px los formularios de cuenta y los avisos, y permite reducirlos al ancho disponible. Los centra con márgenes horizontales automáticos. */
+.cuenta form, .aviso {
+    width: min(100%, 432px);
+    margin: 16px auto;
+}
+
+/* Usa el verde oscuro en los encabezados de cuenta y en los valores de las listas descriptivas del resumen. Las comas agrupan tres selectores independientes. */
+.cuenta h1, .cuenta h2, .resumen dd {
+    color: #094d52;
+}
+
+/* Separa el título principal de cuenta del contenido siguiente mediante un margen inferior de 16 px. */
+.cuenta h1 {
+    margin-bottom: 16px;
+}
+
+/* Pone las etiquetas de los campos y el enlace de recuperación en bloques separados dentro de cuenta. Cada bloque recibe 16 px de margen superior. */
+.cuenta label, .cuenta .olvide {
+    display: block;
+    margin-top: 16px;
+}
+
+/* Dibuja un contorno verde cuando el navegador indica que el foco debe verse, por ejemplo al navegar con el teclado. Afecta a los campos dentro de cuenta. */
+.cuenta input:focus-visible {
+    outline: 2px solid #094d52;
+}
+
+/* Avisos, resumen y métricas */
+
+/* Da a los avisos, al resumen y a los bloques de métricas un fondo blanco, relleno de 20 px y esquinas redondeadas. */
+.aviso, .resumen, .metricas div {
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+}
+
+/* Muestra el código de un aviso en un bloque separado. Permite partir cadenas largas para que quepan dentro de la tarjeta. */
+.aviso code {
+    display: block;
+    margin-top: 16px;
+    overflow-wrap: anywhere;
+}
+
+/* Ordena las tarjetas de métricas en una cuadrícula. Crea tantas columnas de al menos 160 px como quepan, reparte el espacio sobrante y deja 16 px entre tarjetas. */
+.metricas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+}
+
+/* Da un fondo verde claro a los bloques de métricas. Esta declaración posterior reemplaza el fondo blanco de la regla compartida. */
+.metricas div {
+    background: #edf5f4;
+}
+
+/* Destaca el valor de cada métrica con letra de 32 px y peso 700. dd representa el valor de un término en una lista descriptiva. */
+.metricas dd {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+/* Cierre de sesión */
+
+/* Ajusta el contenedor de cierre de sesión a su contenido y elimina el fondo, borde y relleno de tarjeta que recibiría como formulario. */
+.salida {
+    width: auto;
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+/* Elimina el margen del botón de salida, incluido el margen superior de la regla general de botones. */
+.salida button {
+    margin: 0;
+}
+
+/* Muestra el cursor de mano sobre los botones para indicar que se pueden pulsar. */
 button { cursor: pointer; }
+/* Organiza la etiqueta de semana, el calendario y las acciones en una fila flexible. Centra los controles verticalmente y permite que pasen a otra línea. gap fija 8 px entre filas y 16 px entre columnas. */
 .barra{
     background-color: #7da9ac;
     color: #000000;
@@ -174,19 +267,23 @@ button { cursor: pointer; }
     gap: 8px 16px;
     flex-wrap: wrap;
 }
+/* Coloca las acciones hacia la derecha al absorber el espacio libre de la fila con un margen izquierdo automático. */
 .acciones-barra {
     margin-left: auto;
 }
+/* Quita el margen superior de los botones de la barra para alinearlos verticalmente con la etiqueta y el calendario. */
 .acciones-barra button {
     margin-top: 0;
 }
+/* Estiliza el encabezado del presupuesto con verde oscuro, 32 px y negrita. Los márgenes son 30 px arriba, 28 px a los lados y 6 px debajo. */
 .titulo-presupuesto {
     margin: 30px 28px 6px;
     color: #094d52;
-    font-size: 2rem;
+    font-size: 32px;
     font-weight: 700;
     line-height: 1.2;
 }
+/* Da un fondo blanco, texto verde y esquinas redondeadas a los controles con esta clase, incluido el botón de ejemplo. color-scheme ajusta la apariencia nativa del selector de fecha. Los colores cambian en 0,2 s. */
 .calendario {
     padding: 8px 16px;
     background-color: #ffffff;
@@ -198,75 +295,119 @@ button { cursor: pointer; }
     border-radius: 8px;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
+/* Aplica fondo verde y texto blanco al pasar el cursor. El esquema oscuro adapta el dibujo nativo del control de fecha a ese fondo. */
 .calendario:hover {
     background-color: #094d52;
     color: #ffffff;
     color-scheme: dark;
 }
+/* Alinea la descripción con el título mediante márgenes de 28 px a los lados. Deja 20 px debajo y usa el verde principal. El valor 1500 queda fuera del rango CSS de font-weight y el navegador lo ignora. */
 .subtitulo-presupuesto {
     margin: 0 28px 20px;
     color: #094d52;
     font-size: 16px;
     font-weight: 1500;
 }
+/* Dibuja la tarjeta verde del saldo, con texto blanco, 28 px de relleno y esquinas redondeadas. Es el segundo elemento de la cuadrícula de perfil, por lo que aparece a la derecha. */
 .saldo-disponible {
     background-color: #094d52;
     color: #ffffff;
     padding: 28px;
     border-radius: 8px;
 }
+/* Destaca el encabezado de la tarjeta con letra de 19 px y peso 700. */
 .titulo-saldo {
     font-size: 19px;
     font-weight: 700;
 }
+/* Resalta la cifra disponible con letra de 32 px en negrita y deja 8 px entre ella y el encabezado. */
 .saldo-minutos {
     margin-top: 8px;
-    font-size: 2rem;
+    font-size: 32px;
     font-weight: 700;
 }
+/* Dispone en fila los segmentos de sueño, compromisos y tiempo libre. La barra mide 8 px de alto y tiene 16 px de margen vertical. */
 .barra-saldo {
     display: flex;
     height: 8px;
     margin: 16px 0;
 }
+/* Representa los 420 minutos de sueño del ejemplo con aproximadamente el 29,17 % de los 1.440 minutos del día. Usa verde claro y redondea el extremo izquierdo. */
 .saldo-sueno {
     width: 29.17%;
     background-color: #7da9ac;
     border-radius: 8px 0 0 8px;
 }
+/* Representa los 630 minutos de compromisos del ejemplo. Ocupa el 43,75 % de la barra y se distingue por su fondo amarillo. */
 .saldo-compromisos {
     width: 43.75%;
     background-color: #efb64a;
 }
+/* Representa los 390 minutos libres del ejemplo. Ocupa cerca del 27,08 % de la barra, usa fondo blanco y redondea el extremo derecho. */
 .saldo-libre {
     width: 27.08%;
     background-color: #ffffff;
     border-radius: 0 8px 8px 0;
 }
+/* Distribuye la leyenda de minutos en una fila que admite saltos. Usa texto de 13 px, 8 px entre filas y 12 px entre columnas. */
 .detalle-saldo {
     display: flex;
     flex-wrap: wrap;
     gap: 8px 12px;
     font-size: 13px;
 }
+/* Organiza el perfil y el saldo en dos columnas iguales con una separación de 16 px. minmax(0, 1fr) permite que las columnas se reduzcan con el ancho disponible. El valor 1500 de font-weight queda fuera del rango CSS y se ignora. */
 .formulario {
     margin: 0 28px 20px;
     color: #094d52;
     font-size: 16px;
     font-weight: 1500;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
 }
-.formulario form {
+/* Hace que cada formulario ocupe todo el ancho de su contenedor. El perfil llena su columna y el de compromisos llena la sección inferior. */
+.formulario form, .compromisos-diarios form {
     width: 100%;
 }
-.formulario fieldset {
+/* Retira el borde nativo del grupo de campos. El ancho mínimo de 0 permite que el grupo se reduzca cuando el espacio es limitado. */
+.formulario fieldset, .compromisos-diarios fieldset {
     border: 0;
     min-width: 0;
 }
+/* Aplica a la sección inferior los mismos márgenes laterales y el mismo margen inferior que al bloque de perfil. Al estar fuera de la cuadrícula, dispone del ancho de las dos columnas superiores. */
+.compromisos-diarios {
+    margin: 0 28px 20px;
+}
+/* Destaca el título del grupo de compromisos con letra de 19 px en negrita y deja 12 px antes de los campos. */
+.compromisos-diarios legend {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+/* Crea tres columnas. El nombre ocupa el espacio sobrante, los minutos tienen hasta 96 px y el botón toma el ancho que necesita. Los controles se centran verticalmente y se separan 12 px. */
+.campos-compromiso {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 96px) auto;
+    align-items: center;
+    gap: 12px;
+}
+/* Limita el ancho del botón Añadir a su contenido y le da 12 px de margen superior para compensar el espacio que ocupan las etiquetas sobre los campos. */
+.campos-compromiso button {
+    width: auto;
+    margin: 12px 0 0;
+}
+/* Distribuye el nombre y la duración de cada compromiso en extremos opuestos. Deja 12 px entre ellos y añade relleno vertical para separar las filas. */
+.fila-compromiso {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+}
+/* Aplica los ajustes de esta sección cuando el área visible del navegador mide 600 px de ancho o menos. */
 @media (max-width: 600px) {
-    .formulario {
+    /* En pantallas estrechas, coloca los campos y el botón en una sola columna para que cada elemento tenga más espacio. */
+    .campos-compromiso {
         grid-template-columns: 1fr;
     }
 }

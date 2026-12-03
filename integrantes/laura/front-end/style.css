@@ -120,7 +120,7 @@ form input[type="email"],form input[type="password"], form input[type= "text"]{
     background: #7a787852;
 }
 body{
-  background-color: #ffffff;  
+  background-color: #f1efef;  
 }
 button{
     width: 100%;
@@ -167,4 +167,42 @@ button{
 }
 .inicio{
     margin-bottom: 15px;
+}
+.inicio h1{
+    margin: 0 0 5px;
+    color: #094d52;
+    font-size: px;
+}
+.inicio p{
+   max-width: 570px;
+   margin: 0;
+   color: #5d6a6b;
+}
+.caja{
+    display: grid;
+    gap: 12px;
+    background-color: #ffffff;
+}
+.tarjeta{
+    min-width: 0;
+    padding: 16px 17px;
+    border: 1px solid #b4b4b4;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.tarjeta h2{
+    margin: 0 0 10px;
+        font-size: 18px;
+}
+textarea, input[type="text"], input[type="number"], input[type="date"] {
+    min-width: 0;
+    border: 1px solid #d8dadd;
+    border-radius: 7px;
+    background: #fff;
+}
+textarea {
+    width: 100%;
+    padding: 10px;
+    resize: vertical; /* Permite al usuario cambiar la altura del textarea */
+    min-height: 86px; /* Altura mínima para el textarea */
 }

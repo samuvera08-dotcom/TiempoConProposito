@@ -83,17 +83,7 @@ nav {
     align-items: center;
 
 }
-form{
-    justify-content: center;
-    align-items: center;
-    background: #ffffff;
-    width: 400px;
-    padding: 28px;
-    border: 1px solid#094d52;
-    
-    border-radius: 5px;
-    
-}
+
 .tituloinicio{
     font-size: 35px;
     
@@ -110,15 +100,7 @@ form{
     display: flex;
 }
 
-form input[type="email"],form input[type="password"], form input[type= "text"]{
-    width: 100%;
-    padding: 11px;
-    margin: 7px 0;
-    border: 1px solid grey;
-    border-radius: 8px;
-    outline: none;
-    background: #7a787852;
-}
+
 body{
   background-color: #f1efef;  
 }
@@ -135,21 +117,6 @@ button{
     
     
 }
-.olvide{
-    color: #094d52;
-    font-weight: 500;
-    text-decoration: none;
-    text-decoration: underline;
-    align-self: flex-end;
-}
-.imgUsu{
-    width: 30%;
-    height: 40%;
-    align-items: center;
-    display: block;
-    justify-content: center;
-    margin: auto;
-}
 /*segunda barrita*/
 .barra-semana{
     min-height: 44px;
@@ -160,10 +127,11 @@ button{
     gap: 14px;
     background-color: #bcdbdd;
 }
+.selector-semana input { width: 130px; padding: 7px 9px; }
 .contenido{
-    min-width: 100% -48px;
-    max-width: 1120px;
-    margin: 17px auto 55px;
+    min-width: 48px;
+    max-width: 1110px;
+    margin: 17px auto 45px;
 }
 .inicio{
     margin-bottom: 15px;
@@ -180,15 +148,21 @@ button{
 }
 .caja{
     display: grid;
-    gap: 12px;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
     background-color: #ffffff;
+    
 }
 .tarjeta{
     min-width: 0;
-    padding: 16px 17px;
+    padding: 16px 20px;
     border: 1px solid #b4b4b4;
     border-radius: 10px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 4px rgba(148, 25, 25, 0.1);
+}
+.caja .tarjeta{
+    width: 100%;
+    box-sizing: border-box;
 }
 .tarjeta h2{
     margin: 0 0 10px;
@@ -210,11 +184,11 @@ textarea {
     display: grid;
     gap: 10px; /* Espacio entre los elementos del formulario */
 }
-#formPrioridad label { 
+#formularioPrioridad label { 
     margin-top: 2px; 
     font-size: 12px; 
 }
-#formPrioridad input { 
+#formularioPrioridad input { 
     width: 100%; 
     padding: 8px 10px; 
 }

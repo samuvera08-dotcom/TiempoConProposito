@@ -73,6 +73,7 @@ nav {
     color: #094d52;
     
 }.item.seleccionado{
+    /*resalta la pestaña seleccionada */
     background-color: rgba(255,255, 255, 0.85);
     color: #094d52;
 }
@@ -129,13 +130,11 @@ button{
     width: 100%;
     padding: 12px;
     margin-top: 25px;
-    background-color: #094d52;
-    color: #ffffff;
+    background-color: transparent;
     font-size: 15px;
     font-weight: 600;
-    border: none;
     border-radius: 8px;
-    
+    border-color: #094d52;
     
 }
 .olvide{
@@ -153,19 +152,34 @@ button{
     justify-content: center;
     margin: auto;
 }
-
-.cuenta { width: min(94%, 60rem); margin: 3rem auto; }
-.cuenta form, .aviso { width: min(100%, 27rem); margin: 1rem auto; }
-.cuenta h1, .cuenta h2, .resumen dd { color: #094d52; }
-.cuenta h1 { margin-bottom: 1rem; }
-.cuenta label, .cuenta .olvide { display: block; margin-top: 1rem; }
-.cuenta input:focus-visible { outline: 2px solid #094d52; }
-.aviso, .resumen, .metricas div { padding: 1.25rem; background: white; border-radius: .5rem; }
-.aviso code { display: block; margin-top: 1rem; overflow-wrap: anywhere; }
-.metricas { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
-.metricas div { background: #edf5f4; }
-.metricas dd { font-size: 2rem; font-weight: 700; }
-.salida { width: auto; padding: 0; background: transparent; border: 0; }
-.salida button { margin: 0; }
-button { cursor: pointer; }
-
+.barra{
+    /*le da forma a la barra que contiene el calendario y demas items*/
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: #80c0c5;
+    padding: 8px 16px;
+    font-size: 13px;
+}
+.acciones{
+    /*mueve los botones de borrar todo y cargar datos a la izquierda*/
+    display: flex;
+    gap: 15px;
+    margin-left: auto;
+    
+}
+.barra input {
+    background-color: white; /* Fondo blanco */
+    border: 1px solid #dddddd; /* Borde gris claro */
+    border-radius: 6px; /* Esquinas redondeadas */
+    padding: 10px; /* Distancia entre el texto y el borde */
+    font-size: 14px; /* Tamaño del texto */
+    font-family: inherit; /* Utiliza la misma fuente del elemento padre */
+    cursor: pointer; /* Cursor en forma de manito */
+}
+.barra strong {
+    /*Este es el estilo de las fechas*/
+    color: #094d52;
+    font-weight: 600;
+    font-size: 13px;
+}

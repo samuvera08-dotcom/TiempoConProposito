@@ -4,6 +4,26 @@
     color: #094d52;
 }
 
+/* barra de semana con el mismo color que las demás secciones */
+.barra-semana {
+    background-color: #7da9ac;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.barra-semana input {
+    padding: 10px 16px;
+    background-color: #ffffff;
+    color: #094d52;
+    border: 0;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
 /* el contenido queda centrado igual que en actividades */
 .contenido-metodo {
     width: 92%;

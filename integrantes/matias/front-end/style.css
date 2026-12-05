@@ -423,6 +423,15 @@ button { cursor: pointer; }
     color: #a32626;
     font-weight: 700;
 }
+/* Centra los créditos y deja espacio alrededor del texto. */
+footer {
+    padding: 16px;
+    color: #51595a;
+    text-align: center;
+    font-size: 15px;
+    background-color: #dee7e7;
+}
+
 /* En tabletas estrechas y móviles, las dos tarjetas pasan a una sola columna. */
 @media (max-width: 700px) {
     header {

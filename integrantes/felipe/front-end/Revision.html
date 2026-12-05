@@ -30,7 +30,7 @@
     <div class="barra">
         <label for="semana">Semana de referencia</label>
         <input id="semana" type="date" value="2026-11-26" required>
-        <strong id="rango-semana" aria-live="polite"></strong>
+        <strong id="rango-semana"></strong>
         <div class="acciones">
             <button id="cargar-ejemplos" type="button">Cargar datos de ejemplo</button>
             <button id="borrar-todo" type="button">Borrar todo</button>
@@ -44,16 +44,22 @@
             <section class="panel"><h2>Ejecutado</h2><p id="total-ejecutado" class="valor">0 min</p></section>
             <section class="panel"><h2>Cumplimiento</h2><p id="cumplimiento" class="valor">—</p></section>
         </div>
-        <section class="panel comparacion" aria-labelledby="titulo-comparacion">
+        <section class="panel comparacion">
             <h2 id="titulo-comparacion">Planeado vs. real por prioridad</h2>
             <div id="prioridades"></div>
         </section>
-        <section class="panel reflexion"
+        <section class="panel reflexion">
             <h2 id="titulo-reflexion"><label for="reflexion">Reflexión de la semana</label></h2>
-            <textarea id="reflexion" rows="4" placeholder="¿Qué funcionó? ¿Qué cambio haré la próxima semana?" aria-describedby="estado-guardado"></textarea>
+            <textarea id="reflexion" rows="4" placeholder="¿Qué funcionó? ¿Qué cambio haré la próxima semana?"></textarea>
             <p id="estado-guardado" role="status">Se guarda automáticamente por semana.</p>
         </section>
     </main>
-    <footer>Tiempo con Propósito · Proyecto Front-End · HTML5, CSS3 y JavaScript </footer>
+    <footer>
+    <p>© 2026 Tiempo con Propósito  Proyecto FrontEnd</p>
+    <br>
+    <p>Felipe Gonzalez  -  Samuel Vera</p>
+    <p>Nicolas Fernandez  - Laura Benavides  - Matias Nuñez</p>
+
+</footer>
 </body>
 </html>

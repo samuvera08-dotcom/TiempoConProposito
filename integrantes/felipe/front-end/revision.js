@@ -1,14 +1,15 @@
-"use strict";
+"use strict"; /*Ayuda a detectar errores comunes*/
 
-(() => { /*Ayuda a detectar errores comunes*/
+(() => {
 
     /*busca un elemento por el id() en el html y lo guarda en la constante del ismo nombre*/
     const semana = document.getElementById("semana");
     const reflexion = document.getElementById("reflexion");
     const estado = document.getElementById("estado-guardado");
-    const aviso = document.getElementById("aviso");
-        /*guarda la constante en el local storeage esto es un espacio en el navegador que guarda los elementos asi cierre la pagina*/
-    const claveReflexiones = "reflexionesSemanales";
+    /*localStorage es un espacio en el navegador que guarda los elementos asi cierre la pagina*/
+    /*estas claves guardan solamente los datos de esta pestaña de revision*/
+    const claveRegistros = "revisionRegistros";
+    const claveReflexiones = "revisionReflexiones";
     /*declara la funcion para despues llamarla*/
     function datosEjemplo() {
         /*Crea un arreglo*/
@@ -36,80 +37,122 @@
             nombre: r[3], categoria: r[4], prioridad: r[5], tipo: r[6], minutos: r[7]
         }));
     }
-
+    /*Lee un dato de localStorage y devuelve el valor alternativo si no existe o si ocurre un error*/
     function leer(clave, alternativa) {
         try {
-            const texto = localStorage.getItem(clave);
-            return texto === null ? alternativa : JSON.parse(texto);
+            const dato = localStorage.getItem(clave);
+            return dato === null ? alternativa : JSON.parse(dato);
         } catch {
-            aviso.textContent = "No se pudieron leer los datos guardados en este navegador.";
             return alternativa;
         }
     }
 
+    /*convierte el arreglo o el objeto en texto para poder guardarlo en el navegador*/
     function guardar(clave, valor) {
         try {
             localStorage.setItem(clave, JSON.stringify(valor));
             return true;
         } catch {
-            aviso.textContent = "No se pudo guardar. Comprueba que el navegador permita almacenamiento local.";
+            estado.textContent = "No se pudo guardar. Revisa si el navegador permite almacenamiento local.";
             return false;
         }
     }
 
-    let actividades = leer("actividades", null);
-    if (actividades === null) {
-        actividades = datosEjemplo();
-        guardar("actividades", actividades);
+    /*carga los datos propios de revision y usa los ejemplos la primera vez*/
+    let registrosRevision = leer(claveRegistros, null);
+
+    if (!Array.isArray(registrosRevision)) {
+        registrosRevision = datosEjemplo();
+        guardar(claveRegistros, registrosRevision);
     }
-    if (!Array.isArray(actividades)) actividades = [];
+
+    /*las reflexiones se guardan en un objeto usando el lunes de cada semana como clave*/
     let reflexiones = leer(claveReflexiones, {});
-    if (!reflexiones || typeof reflexiones !== "object" || Array.isArray(reflexiones)) reflexiones = {};
 
-    function fechaLocal(fecha) {
-        return fecha.getFullYear() + "-" + String(fecha.getMonth() + 1).padStart(2, "0") + "-" + String(fecha.getDate()).padStart(2, "0");
+    if (!reflexiones || typeof reflexiones !== "object" || Array.isArray(reflexiones)) {
+        reflexiones = {};
     }
 
+    /*organiza la fecha como año-mes-dia para compararla con las fechas del arreglo*/
+    function fechaLocal(fecha) {
+        const anio = fecha.getFullYear();
+        const mes = String(fecha.getMonth() + 1).padStart(2, "0");
+        const dia = String(fecha.getDate()).padStart(2, "0");
+
+        return anio + "-" + mes + "-" + dia;
+    }
+
+    /*busca el lunes y el domingo de la fecha seleccionada en el calendario*/
     function obtenerSemana() {
-        if (!semana.value) semana.value = fechaLocal(new Date());
+        if (!semana.value) {
+            semana.value = fechaLocal(new Date());
+        }
+
         const lunes = new Date(semana.value + "T00:00:00");
-        lunes.setDate(lunes.getDate() - (lunes.getDay() + 6) % 7);
+        const diferencia = (lunes.getDay() + 6) % 7;
+        lunes.setDate(lunes.getDate() - diferencia);
+
         const domingo = new Date(lunes);
         domingo.setDate(lunes.getDate() + 6);
-        return { lunes: fechaLocal(lunes), domingo: fechaLocal(domingo) };
+
+        return {
+            lunes: fechaLocal(lunes),
+            domingo: fechaLocal(domingo)
+        };
     }
 
+    /*convierte los minutos en horas y minutos para mostrarlos en las tarjetas*/
     function tiempo(minutos) {
         const horas = Math.floor(minutos / 60);
         const resto = minutos % 60;
-        if (!horas) return resto + " min";
-        return horas + " h" + (resto ? " " + resto + " min" : "");
+
+        if (horas === 0) {
+            return resto + " min";
+        }
+
+        return horas + " h" + (resto > 0 ? " " + resto + " min" : "");
     }
 
+    /*crea una etiqueta html y le asigna su clase y su texto*/
     function elemento(etiqueta, clase, texto) {
         const nodo = document.createElement(etiqueta);
         nodo.className = clase;
-        if (texto !== undefined) nodo.textContent = texto;
+
+        if (texto !== undefined) {
+            nodo.textContent = texto;
+        }
+
         return nodo;
     }
 
+    /*crea una fila con el nombre, la barra de color y los minutos*/
     function filaBarra(nombre, minutos, maximo, real) {
         const fila = elemento("div", "fila-barra");
         const pista = elemento("div", "pista");
-        pista.setAttribute("aria-hidden", "true");
         const relleno = elemento("span", "relleno" + (real ? " real" : ""));
+
+        /*calcula el ancho de cada barra usando el mayor tiempo como referencia*/
         relleno.style.width = (minutos / maximo * 100) + "%";
-        pista.append(relleno);
-        fila.append(elemento("span", "", nombre), pista, elemento("strong", "", minutos + " min"));
+        pista.setAttribute("aria-hidden", "true");
+        pista.appendChild(relleno);
+
+        fila.append(
+            elemento("span", "", nombre),
+            pista,
+            elemento("strong", "", minutos + " min")
+        );
+
         return fila;
     }
 
+    /*actualiza las tarjetas, las barras y la reflexion de la semana seleccionada*/
     function actualizar() {
         const { lunes, domingo } = obtenerSemana();
         const mostrarFecha = fecha => fecha.split("-").reverse().join("/");
         document.getElementById("rango-semana").textContent = mostrarFecha(lunes) + " – " + mostrarFecha(domingo);
+        /*agrupa los registros por prioridad y suma sus minutos*/
         const prioridades = new Map();
-        actividades.forEach(actividad => {
+        registrosRevision.forEach(actividad => {
             if (!actividad || typeof actividad.fecha !== "string" || actividad.fecha < lunes || actividad.fecha > domingo) return;
             if (typeof actividad.prioridad !== "string" || !actividad.prioridad.trim() || actividad.prioridad === "Ninguna") return;
             if (!["Planificado", "Realizado"].includes(actividad.tipo)) return;
@@ -118,6 +161,7 @@
             if (!prioridades.has(actividad.prioridad)) prioridades.set(actividad.prioridad, { planeado: 0, real: 0 });
             prioridades.get(actividad.prioridad)[actividad.tipo === "Planificado" ? "planeado" : "real"] += minutos;
         });
+        /*suma los tiempos de las prioridades para calcular los totales*/
         let planeado = 0;
         let real = 0;
         let maximo = 1;
@@ -131,6 +175,7 @@
         const cumplimiento = document.getElementById("cumplimiento");
         cumplimiento.textContent = planeado ? Math.round(real / planeado * 100) + " %" : "—";
         cumplimiento.className = "valor " + (planeado && real >= planeado ? "completo" : "pendiente");
+        /*limpia las barras anteriores para no repetirlas al cambiar de semana*/
         const contenedor = document.getElementById("prioridades");
         contenedor.replaceChildren();
         prioridades.forEach((datos, nombre) => {
@@ -138,6 +183,7 @@
             const encabezado = elemento("div", "encabezado-prioridad");
             const porcentaje = datos.planeado ? Math.round(datos.real / datos.planeado * 100) + " %" : "Sin plan";
             encabezado.append(elemento("h3", "", nombre), elemento("span", "porcentaje" + (datos.planeado && datos.real >= datos.planeado ? " completo" : ""), porcentaje));
+            /*compara los minutos planeados con los reales y muestra el resultado*/
             const diferencia = datos.planeado - datos.real;
             let mensaje = "Cumpliste con el tiempo planeado.";
             if (!datos.planeado) mensaje = "Registraste " + tiempo(datos.real) + " sin tiempo planeado.";
@@ -146,42 +192,42 @@
             bloque.append(encabezado, filaBarra("Planeado", datos.planeado, maximo, false), filaBarra("Real", datos.real, maximo, true), elemento("p", "diferencia", mensaje));
             contenedor.append(bloque);
         });
-        if (!prioridades.size) contenedor.append(elemento("p", "sin-datos", "No hay actividades asociadas a prioridades esta semana. Regístralas en Actividades o carga los datos de ejemplo."));
+        if (!prioridades.size) {
+            contenedor.append(elemento("p", "sin-datos", "No hay datos de revisión para esta semana. Puedes cargar los datos de ejemplo."));
+        }
+
+        /*recupera la reflexion guardada para esta semana o deja el campo vacio*/
         reflexion.value = typeof reflexiones[lunes] === "string" ? reflexiones[lunes] : "";
         estado.textContent = "Se guarda automáticamente por semana.";
     }
 
+    /*cuando cambia la fecha vuelve a calcular toda la revision*/
     semana.addEventListener("change", actualizar);
+
+    /*guarda la reflexion cada vez que se escribe en el cuadro de texto*/
     reflexion.addEventListener("input", () => {
         reflexiones[obtenerSemana().lunes] = reflexion.value;
         estado.textContent = guardar(claveReflexiones, reflexiones)
             ? "Reflexión guardada automáticamente para esta semana."
             : "No se pudo guardar la reflexión. Tu texto sigue en pantalla.";
     });
+    /*carga los ejemplos solo en revision y conserva las reflexiones*/
     document.getElementById("cargar-ejemplos").addEventListener("click", () => {
-        if (!confirm("¿Deseas reemplazar todas las actividades por los datos de ejemplo? Tus reflexiones se conservarán.")) return;
+        if (!confirm("¿Deseas reemplazar los datos de revisión por los ejemplos? Tus reflexiones se conservarán.")) return;
         const ejemplos = datosEjemplo();
-        if (!guardar("actividades", ejemplos)) return;
-        actividades = ejemplos;
+        if (!guardar(claveRegistros, ejemplos)) return;
+        registrosRevision = ejemplos;
         semana.value = "2026-11-26";
         actualizar();
     });
+    /*borra unicamente los datos y las reflexiones guardadas en revision*/
     document.getElementById("borrar-todo").addEventListener("click", () => {
-        if (!confirm("¿Deseas borrar todas las actividades y las reflexiones de todas las semanas? Esto también vaciará Actividades.")) return;
-        if (!guardar("actividades", [])) return;
-        actividades = [];
+        if (!confirm("¿Deseas borrar todos los datos y las reflexiones de revisión de todas las semanas?")) return;
+        if (!guardar(claveRegistros, [])) return;
+        registrosRevision = [];
         if (guardar(claveReflexiones, {})) reflexiones = {};
         actualizar();
     });
-    // Refleja cambios realizados desde otra pestaña de Actividades.
-    window.addEventListener("storage", evento => {
-        if (evento.key === "actividades" || evento.key === claveReflexiones || evento.key === null) {
-            const nuevos = leer("actividades", []);
-            actividades = Array.isArray(nuevos) ? nuevos : [];
-            const notas = leer(claveReflexiones, {});
-            reflexiones = notas && typeof notas === "object" && !Array.isArray(notas) ? notas : {};
-            actualizar();
-        }
-    });
+    /*muestra los datos al abrir la pestaña sin depender de otros archivos js*/
     actualizar();
 })(); /*evitar conflictos con otros scripts*/

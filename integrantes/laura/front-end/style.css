@@ -67,6 +67,7 @@ nav {
 }
 .item:hover:not(.activo) {
     background-color: rgba(252, 249, 249, 0.993);
+    
     color: #094d52;
     
 }

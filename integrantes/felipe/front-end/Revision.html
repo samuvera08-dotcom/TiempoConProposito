@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revisión semanal | Tiempo con Propósito</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="revision.css">
+    <script src="revision.js" defer></script>
+</head>
+<body class="revision">
+    <header>
+        <div class="headnav">
+            <img src="img/icono reloj.png" alt="" class="icono">
+            <div class="texto">
+                <h1 class="titulo">Tiempo con Propósito</h1>
+                <p class="subtitulo">Tus 1.440 minutos, con intención</p>
+            </div>
+        </div>
+        <nav aria-label="Navegación principal">
+            <a href="../../../index.html" class="item">1. Presupuesto</a>
+            <a href="../../../index.html" class="item">2. Prioridades</a>
+            <a href="Actividades.html" class="item">3. Actividades</a>
+            <a href="../../../index.html" class="item">4. Auditoría</a>
+            <a href="Revision.html" class="item seleccionado" aria-current="page">5. Revisión</a>
+            <a href="../../../index.html" class="item">6. Método de estudio</a>
+            <a href="../../../cuenta.php?vista=ingreso" class="item inicio">Iniciar Sesión</a>
+        </nav>
+    </header>
+    <div class="barra">
+        <label for="semana">Semana de referencia</label>
+        <input id="semana" type="date" value="2026-11-26" required>
+        <strong id="rango-semana" aria-live="polite"></strong>
+        <div class="acciones">
+            <button id="cargar-ejemplos" type="button">Cargar datos de ejemplo</button>
+            <button id="borrar-todo" type="button">Borrar todo</button>
+        </div>
+    </div>
+    <main>
+        <h1>Revisión semanal</h1>
+        <p class="intro">Planeado frente a ejecutado por prioridad. Lo que no se mide no se mejora.</p>
+        <div class="resumen-semanal" aria-live="polite">
+            <section class="panel"><h2>Planeado</h2><p id="total-planeado" class="valor">0 min</p></section>
+            <section class="panel"><h2>Ejecutado</h2><p id="total-ejecutado" class="valor">0 min</p></section>
+            <section class="panel"><h2>Cumplimiento</h2><p id="cumplimiento" class="valor">—</p></section>
+        </div>
+        <section class="panel comparacion" aria-labelledby="titulo-comparacion">
+            <h2 id="titulo-comparacion">Planeado vs. real por prioridad</h2>
+            <div id="prioridades"></div>
+        </section>
+        <section class="panel reflexion" aria-labelledby="titulo-reflexion">
+            <h2 id="titulo-reflexion"><label for="reflexion">Reflexión de la semana</label></h2>
+            <textarea id="reflexion" rows="4" placeholder="¿Qué funcionó? ¿Qué cambio haré la próxima semana?" aria-describedby="estado-guardado"></textarea>
+            <p id="estado-guardado" role="status">Se guarda automáticamente por semana.</p>
+        </section>
+        <p id="aviso" role="status"></p>
+        <noscript>Activa JavaScript para calcular la revisión y guardar tu reflexión.</noscript>
+    </main>
+    <footer>Tiempo con Propósito · Proyecto Front-End · HTML5, CSS3 y JavaScript (Vanilla)</footer>
+</body>
+</html>

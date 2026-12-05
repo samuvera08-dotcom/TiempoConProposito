@@ -177,7 +177,7 @@ button:hover {
     display: flex;
     align-items: center;
     gap: 15px; /*separa los items*/
-    background-color: #80c0c5;
+    background-color: #7da9ac;
     padding: 8px 16px; /*distancia entre el borde y el texto*/
     font-size: 13px;
     flex-wrap: wrap;

@@ -18,8 +18,8 @@
     </div>
     <nav>
         <a href="index.html" class="item">1. Presupuesto</a>
-        <a href="" class="item">2. Prioridades</a>
-        <a href="" class="item ">3. Actividades</a>
+        <a href="#prioridades" class="item">2. Prioridades</a>
+        <a href="#actividades" class="item">3. Actividades</a>
         <a href="" class="item ">4. Auditoría</a>
         <a href="" class="item ">5. Revisión</a>
         <a href="" class="item ">6. Metodo de estudio</a>
@@ -29,8 +29,9 @@
 <div class="barra">
     <label for="semana-referencia">Semana de referencia</label>
     <input type="date" id="semana-referencia" class="calendario">
+    <p id="rango-semana"></p>
     <div class="acciones-barra">
-        <button class="calendario">CARGAR DATOS DE EJEMPLO</button>
+        <button type="button" id="cargar-ejemplo" class="calendario">CARGAR DATOS DE EJEMPLO</button>
     </div>
 </div>
 <h1 class="titulo-presupuesto">Perfil y presupuesto diario</h1>
@@ -44,30 +45,30 @@
     <input type="text" id="nombre" name="nombre" required>
     <label for="perfil">perfil:</label>
     <input type="text" id="perfil" name="perfil" required>
-   <label for="horas de sueño">horas de sueño al dia:</label>
-   <input type="text" id="horas de sueño" name="horas de sueño" required>
+   <label for="horas-sueno">Horas de sueño al día:</label>
+   <input type="number" id="horas-sueno" name="horas-sueno" min="0" max="24" step="any" required>
 
     </fieldset>
    </form>
     <!-- Cuadro verde de saldo disponible -->
     <div class="saldo-disponible">
         <p class="titulo-saldo">Saldo disponible hoy</p>
-        <p class="saldo-minutos">390 min</p>
-        <p>6 h 30 min</p>
+        <p class="saldo-minutos" aria-live="polite">1440 min</p>
+        <p id="saldo-horas">24 h 0 min</p>
         <div class="barra-saldo">
             <div class="saldo-sueno"></div>
             <div class="saldo-compromisos"></div>
             <div class="saldo-libre"></div>
         </div>
         <div class="detalle-saldo">
-            <p> Sueño 420 min</p>
-            <p> Compromisos 630 min</p>
-            <p> Libre 390 min</p>
+            <p id="detalle-sueno">Sueño 0 min</p>
+            <p id="detalle-compromisos">Compromisos 0 min</p>
+            <p id="detalle-libre">Libre 1440 min</p>
         </div>
     </div>
 </section>
 <section class="compromisos-diarios">
-    <form>
+    <form id="formulario-compromisos">
         <fieldset>
             <legend>Compromisos fijos diarios</legend>
             <div class="campos-compromiso">
@@ -77,25 +78,59 @@
                 </div>
                 <div>
                     <label for="minutos-compromiso">Minutos</label>
-                    <input type="text" id="minutos-compromiso" name="minutos" required>
+                    <input type="number" id="minutos-compromiso" name="minutos" min="1" max="1440" required>
                 </div>
-                <button type="button">Añadir</button>
+                <button type="submit">Añadir</button>
             </div>
         </fieldset>
-        <div class="fila-compromiso">
-            <p>Clases</p>
-            <p>300 min</p>
-        </div>
-        <div class="fila-compromiso">
-            <p>Trabajo de medio tiempo</p>
-            <p>240 min</p>
-        </div>
-        <div class="fila-compromiso">
-            <p>Transporte</p>
-            <p>90 min</p>
-        </div>
+        <div id="lista-compromisos"></div>
     </form>
 </section>
 
+<section id="prioridades" class="compromisos-diarios">
+    <form id="formulario-prioridades">
+        <fieldset>
+            <legend>Prioridades activas</legend>
+            <label for="nombre-prioridad">Nueva prioridad</label>
+            <input type="text" id="nombre-prioridad" required>
+            <button type="submit">Añadir prioridad</button>
+            <p id="mensaje-prioridades" role="status"></p>
+        </fieldset>
+        <div id="lista-prioridades"></div>
+    </form>
+</section>
+
+<section id="actividades" class="compromisos-diarios">
+    <form id="formulario-actividades">
+        <fieldset>
+            <legend>Programar actividad</legend>
+            <p><label for="nombre-actividad">Nombre</label></p>
+            <input type="text" id="nombre-actividad" required>
+            <p><label for="fecha-actividad">Fecha</label></p>
+            <input type="date" id="fecha-actividad" required>
+            <p><label for="hora-inicial">Hora inicial</label></p>
+            <input type="time" id="hora-inicial" required>
+            <p><label for="hora-final">Hora final</label></p>
+            <input type="time" id="hora-final" required>
+            <p><label for="categoria-actividad">Categoría</label></p>
+            <input type="text" id="categoria-actividad" required>
+            <p><label for="estado-actividad">Estado</label></p>
+            <select id="estado-actividad">
+                <option value="mantener">Mantener</option>
+                <option value="reducir">Reducir</option>
+            </select>
+            <div id="campo-meta" hidden>
+                <label for="meta-reduccion">Nueva meta en minutos</label>
+                <input type="number" id="meta-reduccion" min="0" step="1" disabled>
+            </div>
+            <button type="submit">Guardar actividad</button>
+            <p id="aviso-actividad" role="alert"></p>
+            <p id="mensaje-actividad" role="status"></p>
+        </fieldset>
+        <div id="lista-actividades"></div>
+    </form>
+</section>
+
+    <script src="script.js"></script>
 </body>
 </html>

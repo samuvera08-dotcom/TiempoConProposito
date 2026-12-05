@@ -125,7 +125,8 @@ form{
 }
 
 /* Aplica un estilo común a los campos de correo, contraseña y texto dentro de formularios. Ocupan todo el ancho y llevan fondo gris translúcido, borde redondeado y relleno. outline: none suprime el contorno nativo. */
-form input[type="email"],form input[type="password"], form input[type= "text"]{
+form input[type="email"],form input[type="password"], form input[type= "text"],
+.formulario input[type="number"], .compromisos-diarios input[type="number"] {
     width: 100%;
     padding: 11px;
     margin: 7px 0;
@@ -332,20 +333,20 @@ button { cursor: pointer; }
     height: 8px;
     margin: 16px 0;
 }
-/* Representa los 420 minutos de sueño del ejemplo con aproximadamente el 29,17 % de los 1.440 minutos del día. Usa verde claro y redondea el extremo izquierdo. */
+/* Tramo verde claro del sueño. Parte de ancho cero y crece según los minutos que asigna JavaScript. */
 .saldo-sueno {
-    width: 29.17%;
+    width: 0;
     background-color: #7da9ac;
     border-radius: 8px 0 0 8px;
 }
-/* Representa los 630 minutos de compromisos del ejemplo. Ocupa el 43,75 % de la barra y se distingue por su fondo amarillo. */
+/* Tramo amarillo de compromisos. JavaScript limita su tamaño al espacio que queda después del sueño. */
 .saldo-compromisos {
-    width: 43.75%;
+    width: 0;
     background-color: #efb64a;
 }
-/* Representa los 390 minutos libres del ejemplo. Ocupa cerca del 27,08 % de la barra, usa fondo blanco y redondea el extremo derecho. */
+/* Tramo blanco del tiempo libre. Crece según el saldo disponible y redondea el extremo derecho. */
 .saldo-libre {
-    width: 27.08%;
+    width: 0;
     background-color: #ffffff;
     border-radius: 0 8px 8px 0;
 }
@@ -400,9 +401,19 @@ button { cursor: pointer; }
 /* Distribuye el nombre y la duración de cada compromiso en extremos opuestos. Deja 12 px entre ellos y añade relleno vertical para separar las filas. */
 .fila-compromiso {
     display: flex;
+    align-items: center;
     justify-content: space-between;
     gap: 12px;
     padding: 12px 0;
+}
+.fila-compromiso button {
+    width: auto;
+    margin: 0;
+}
+/* Muestra los errores del planificador debajo del botón de guardar. */
+#aviso-actividad {
+    color: #a32626;
+    font-weight: 700;
 }
 /* Aplica los ajustes de esta sección cuando el área visible del navegador mide 600 px de ancho o menos. */
 @media (max-width: 600px) {

@@ -376,6 +376,14 @@ button { cursor: pointer; }
     border: 0;
     min-width: 0;
 }
+/* Mantiene los controles nativos y los textos largos dentro de su tarjeta. */
+.barra input, .compromisos-diarios input, .compromisos-diarios select {
+    max-width: 100%;
+    min-width: 0;
+}
+.fila-compromiso {
+    overflow-wrap: anywhere;
+}
 /* Aplica a la sección inferior los mismos márgenes laterales y el mismo margen inferior que al bloque de perfil. Al estar fuera de la cuadrícula, dispone del ancho de las dos columnas superiores. */
 .compromisos-diarios {
     margin: 0 28px 20px;
@@ -415,10 +423,51 @@ button { cursor: pointer; }
     color: #a32626;
     font-weight: 700;
 }
-/* Aplica los ajustes de esta sección cuando el área visible del navegador mide 600 px de ancho o menos. */
-@media (max-width: 600px) {
-    /* En pantallas estrechas, coloca los campos y el botón en una sola columna para que cada elemento tenga más espacio. */
+/* En tabletas estrechas y móviles, las dos tarjetas pasan a una sola columna. */
+@media (max-width: 700px) {
+    header {
+        padding: 14px 16px;
+        gap: 12px;
+    }
+    nav {
+        gap: 4px 8px;
+    }
+    nav .item {
+        padding: 8px 10px;
+    }
+    .barra {
+        padding: 14px 16px;
+    }
+    .titulo-presupuesto, .subtitulo-presupuesto, .formulario, .compromisos-diarios {
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+    .formulario {
+        grid-template-columns: 1fr;
+    }
+    .formulario form, .compromisos-diarios form, .saldo-disponible {
+        padding: 16px;
+    }
+}
+
+/* En móviles, los campos de compromisos y las acciones disponen de su propia fila. */
+@media (max-width: 480px) {
+    .titulo-presupuesto {
+        font-size: 26px;
+    }
+    .acciones-barra {
+        width: 100%;
+        margin-left: 0;
+    }
     .campos-compromiso {
         grid-template-columns: 1fr;
+        gap: 4px;
+    }
+    .campos-compromiso button {
+        width: 100%;
+        margin-top: 4px;
+    }
+    .fila-compromiso {
+        flex-wrap: wrap;
     }
 }

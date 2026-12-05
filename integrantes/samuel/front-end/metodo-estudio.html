@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método de estudio</title>
+    <link rel="stylesheet" href="../../../style.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+<header>
+    <div class="headnav">
+        <img src="../../../img/icono reloj.png" alt="" class="icono">
+        <div class="texto">
+            <h1 class="titulo">Tiempo con Propósito</h1>
+            <p class="subtitulo">Tus 1.440 minutos, con intención</p>
+        </div>
+    </div>
+    <nav>
+        <a href="../../../index.html" class="item">1. Presupuesto</a>
+        <a href="" class="item">2. Prioridades</a>
+        <a href="" class="item">3. Actividades</a>
+        <a href="" class="item">4. Auditoría</a>
+        <a href="" class="item">5. Revisión</a>
+        <a href="metodo-estudio.html" class="item seleccionado" aria-current="page">6. Método de estudio</a>
+        <a href="../../../inicioSesion.html" class="item inicio">Iniciar Sesión</a>
+    </nav>
+</header>
+<main class="contenido-metodo">
+    <section class="presentacion">
+        <p class="etiqueta">6. MÉTODO DE ESTUDIO</p>
+        <h1>Estudia con el tiempo que tienes</h1>
+        <p>Cuéntanos cuánto tiempo tienes para estudiar y descubre ideas que puedes probar en tu próxima sesión.</p>
+    </section>
+
+    <div class="paneles-metodo">
+        <section class="tarjeta-metodo">
+            <h2>Planea tu sesión</h2>
+            <p>Elige el tiempo disponible para una sesión, incluyendo descansos.</p>
+            <form id="formularioTiempo">
+                <label for="minutos">¿Cuántos minutos tienes?</label>
+                <input id="minutos" type="number" min="5" max="600" step="1" placeholder="Ej. 45" required>
+                <button type="submit">Ver recomendaciones</button>
+            </form>
+            <p class="nota">Puedes cambiar el tiempo y probar otras opciones cuando quieras.</p>
+        </section>
+        <section class="tarjeta-metodo resultado" aria-live="polite">
+            <p class="etiqueta">TU PRÓXIMA SESIÓN</p>
+            <h2 id="tituloResultado">Empieza por tu tiempo</h2>
+            <p id="descripcionResultado">Escribe tus minutos para recibir una propuesta de estudio.</p>
+            <div id="opciones"></div>
+        </section>
+    </div>
+
+    <section class="recursos">
+        <h2>Aprende a estudiar mejor</h2>
+        <p>Explora estos recursos y quédate con las ideas que te sirvan.</p>
+        <div class="lista-recursos">
+            <article class="tarjeta-metodo">
+                <a href="https://www.youtube.com/watch?v=MN1CR7PE0LQ" target="_blank" rel="noopener noreferrer"><img class="imagen-video" src="https://i.ytimg.com/vi/MN1CR7PE0LQ/hqdefault.jpg" alt="Miniatura del video de presentación de Ali Abdaal"></a>
+                <span class="tipo">VIDEO</span><h3>Ali Abdaal</h3><p>Conoce a Ali y sus ideas sobre productividad y estudio.</p><a href="https://www.youtube.com/watch?v=MN1CR7PE0LQ" target="_blank" rel="noopener noreferrer">Ver video en YouTube ↗</a>
+            </article>
+            <article class="tarjeta-metodo">
+                <a href="https://www.youtube.com/watch?v=O96fE1E-rf8" target="_blank" rel="noopener noreferrer"><img class="imagen-video" src="https://i.ytimg.com/vi/O96fE1E-rf8/hqdefault.jpg" alt="Miniatura de la charla de Barbara Oakley sobre aprender a aprender"></a>
+                <span class="tipo">VIDEO</span><h3>Barbara Oakley</h3><p>Escucha su charla sobre cómo aprender a aprender.</p><a href="https://www.youtube.com/watch?v=O96fE1E-rf8" target="_blank" rel="noopener noreferrer">Ver video en YouTube ↗</a>
+            </article>
+            <article class="tarjeta-metodo">
+                <a href="https://www.google.com/search?q=Habitos+atomicos+James+Clear+libro" target="_blank" rel="noopener noreferrer"><img class="imagen-video portada-libro" src="https://covers.openlibrary.org/b/isbn/9788418118036-M.jpg" alt="Portada del libro Hábitos atómicos de James Clear"></a>
+                <span class="tipo">LIBRO</span><h3>Hábitos atómicos</h3><p>James Clear propone pequeñas acciones para construir hábitos y ser más constante.</p><a href="https://www.google.com/search?q=Habitos+atomicos+James+Clear+libro" target="_blank" rel="noopener noreferrer">Buscar el libro ↗</a>
+            </article>
+            <article class="tarjeta-metodo">
+                <a href="https://www.youtube.com/watch?v=_heEW-ic-5Q" target="_blank" rel="noopener noreferrer"><img class="imagen-video" src="https://i.ytimg.com/vi/_heEW-ic-5Q/hqdefault.jpg" alt="Miniatura del episodio sobre constancia de Despertando Podcast"></a>
+                <span class="tipo">PODCAST</span><h3>Despertando Podcast</h3><p>Un episodio con ideas para ser constante y construir hábitos.</p><a href="https://www.youtube.com/watch?v=_heEW-ic-5Q" target="_blank" rel="noopener noreferrer">Escuchar en YouTube ↗</a><br><a href="https://open.spotify.com/search/Despertando%20Podcast" target="_blank" rel="noopener noreferrer">Buscar en Spotify ↗</a>
+            </article>
+        </div>
+    </section>
+    <section class="consejo"><strong>Un mensaje para hoy</strong><p id="consejoTexto">Antes de empezar, deja el celular lejos y define una sola meta para tu sesión.</p><button type="button" id="otroConsejo">Otro consejo</button></section>
+</main>
+<footer class="pie-metodo">© 2026 Tiempo con Propósito · Proyecto FrontEnd</footer>
+</body>
+</html>

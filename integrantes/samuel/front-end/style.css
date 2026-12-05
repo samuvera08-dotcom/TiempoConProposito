@@ -1,0 +1,233 @@
+/* resaltamos la sección que está abierta */
+.item.seleccionado {
+    background-color: rgba(255, 255, 255, 0.85);
+    color: #094d52;
+}
+
+/* el contenido queda centrado igual que en actividades */
+.contenido-metodo {
+    width: 92%;
+    /* evita que el contenido se estire demasiado en pantallas grandes */
+    max-width: 1450px;
+    /* auto centra el contenido a los lados */
+    margin: 30px auto;
+}
+
+/* título y texto que explican para qué sirve esta sección */
+.presentacion {
+    margin-bottom: 16px;
+}
+
+.presentacion h1 {
+    color: #094d52;
+    font-size: 30px;
+    margin: 0 0 8px;
+}
+
+.presentacion p, .recursos > p {
+    color: #666666;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* etiquetas pequeñas como VIDEO, LIBRO y PODCAST */
+.etiqueta, .tipo {
+    display: inline-block;
+    background-color: #e5f0f1;
+    color: #094d52;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.presentacion .etiqueta {
+    color: #094d52;
+    margin-bottom: 8px;
+}
+
+/* dos paneles para el tiempo y las recomendaciones */
+.paneles-metodo {
+    display: grid;
+    /* el primer panel mide 310px y el segundo usa el espacio restante */
+    grid-template-columns: 310px minmax(0, 1fr);
+    gap: 16px;
+}
+
+/* fondo, borde y sombra de los paneles y tarjetas de recursos */
+.tarjeta-metodo {
+    min-width: 0;
+    background-color: white;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+.tarjeta-metodo h2, .recursos h2 {
+    color: #094d52;
+    font-size: 18px;
+    margin-bottom: 16px;
+}
+
+.tarjeta-metodo p {
+    color: #666666;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* quitamos el borde del formulario porque ya está dentro de una tarjeta */
+#formularioTiempo {
+    width: 100%;
+    padding: 0;
+    border: none;
+    margin-top: 20px;
+}
+
+#formularioTiempo label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+#minutos {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    font: inherit;
+}
+
+/* se resalta el campo cuando lo seleccionamos con el mouse o teclado */
+#minutos:focus {
+    border-color: #094d52;
+    outline: 2px solid #c5dfe0;
+}
+
+#formularioTiempo button {
+    margin-top: 12px;
+}
+
+.tarjeta-metodo .nota {
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+.resultado .etiqueta {
+    margin-bottom: 12px;
+}
+
+/* cada idea se distingue con el mismo color de los bloques planificados */
+.opcion {
+    background-color: #e5f0f1;
+    border-left: 3px solid #094d52;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 5px;
+}
+
+.recursos {
+    margin-top: 30px;
+}
+
+/* en pantallas grandes mostramos los cuatro recursos en una fila */
+.lista-recursos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.lista-recursos h3 {
+    color: #094d52;
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+/* imagen del video para reconocer cada recomendación */
+.imagen-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9; /* mantiene la forma de una miniatura de video */
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    background-color: #e5f0f1;
+}
+
+/* la portada se ve completa dentro de la tarjeta */
+.portada-libro {
+    object-fit: contain;
+}
+
+.lista-recursos p {
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.lista-recursos a {
+    color: #094d52;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* caja del mensaje que cambia al pulsar el botón */
+.consejo {
+    background-color: #e5f0f1;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 16px;
+    color: #094d52;
+}
+
+.consejo p {
+    margin-top: 8px;
+}
+
+.consejo button {
+    width: auto;
+    margin-top: 12px;
+    padding: 10px 16px;
+}
+
+.pie-metodo {
+    padding: 16px;
+    color: #51595a;
+    text-align: center;
+    font-size: 15px;
+    background-color: #dee7e7;
+}
+
+/* acomodamos los paneles cuando la pantalla es más pequeña */
+@media (max-width: 800px) {
+    /* en pantallas medianas los recursos pasan a dos columnas */
+    .lista-recursos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    /* en celular reducimos el menú y ponemos las tarjetas una debajo de otra */
+    header {
+        padding: 14px;
+    }
+
+    nav {
+        gap: 5px;
+    }
+
+    .item {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .paneles-metodo, .lista-recursos {
+        grid-template-columns: 1fr;
+    }
+
+    .presentacion h1 {
+        font-size: 24px;
+    }
+}

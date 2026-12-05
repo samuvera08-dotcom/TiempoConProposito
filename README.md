@@ -2,7 +2,7 @@
 
 Esta rama es donde se integra y se prueba el trabajo del equipo. **Nadie hace merge directo a `main`.**
 
-Aquí solo está el frontend que llevamos: `index.html`, `inicioSesion.html`, `registro.html`, `style.css`, `cuenta.php` e `img/`.
+Aquí solo está el frontend que llevamos: `index.html`, `inicioSesion.html`, `registro.html`, `style.css` e `img/`.
 
 ## Ramas de cada integrante
 

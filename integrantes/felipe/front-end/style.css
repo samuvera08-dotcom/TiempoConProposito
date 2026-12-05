@@ -538,6 +538,13 @@ td button {
         width: 95%;
     }
 }
+footer { 
+    padding: 16px; 
+    color: #51595a; 
+    text-align: center; 
+    font-size: 15px; 
+    background-color:#dee7e7;
+}
 
 @media (max-width: 600px) {
     header {

@@ -1,13 +1,17 @@
 "use strict";
 
-(() => {
+(() => { /*Ayuda a detectar errores comunes*/
+
+    /*busca un elemento por el id() en el html y lo guarda en la constante del ismo nombre*/
     const semana = document.getElementById("semana");
     const reflexion = document.getElementById("reflexion");
     const estado = document.getElementById("estado-guardado");
     const aviso = document.getElementById("aviso");
+        /*guarda la constante en el local storeage esto es un espacio en el navegador que guarda los elementos asi cierre la pagina*/
     const claveReflexiones = "reflexionesSemanales";
-
+    /*declara la funcion para despues llamarla*/
     function datosEjemplo() {
+        /*Crea un arreglo*/
         const registros = [
             ["2026-11-23", "18:00", "20:00", "Maquetar HTML", "Académica", "Proyecto Front-End", "Planificado", 120],
             ["2026-11-23", "18:30", "20:00", "Maquetar HTML", "Académica", "Proyecto Front-End", "Realizado", 90],
@@ -24,7 +28,10 @@
             ["2026-11-27", "20:00", "21:00", "Cena familiar", "Familiar", "Ninguna", "Realizado", 60],
             ["2026-11-28", "10:00", "11:00", "Lectura", "Personal", "Leer 1 libro", "Planificado", 60]
         ];
+        /*recorre el arreglo r es el registro y i pocision */
         return registros.map((r, i) => ({
+            /*crea un id incremental y lo demas le da un nombre a cada posicion del arreglo 
+            r[1] pasa a llamarse inicio*/
             id: "ejemplo-" + i, fecha: r[0], inicio: r[1], fin: r[2],
             nombre: r[3], categoria: r[4], prioridad: r[5], tipo: r[6], minutos: r[7]
         }));
@@ -177,4 +184,4 @@
         }
     });
     actualizar();
-})();
+})(); /*evitar conflictos con otros scripts*/

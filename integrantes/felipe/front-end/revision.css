@@ -198,6 +198,13 @@
     color: #56616b;
     font-size: 14px;
 }
+footer { 
+    padding: 16px; 
+    color: #51595a; 
+    text-align: center; 
+    font-size: 15px; 
+    background-color:#dee7e7;
+}
 
 @media (max-width: 700px) {
     .resumen-semanal {
@@ -237,3 +244,4 @@
     }
 
 }
+

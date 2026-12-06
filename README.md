@@ -1,5 +1,11 @@
 # Tiempo con Propósito · rama de pruebas
 
+## Aplicación publicada
+
+[Abrir Tiempo con Propósito en Vercel](https://despliegue-vercel-ochre.vercel.app/)
+
+La versión publicada reúne el frontend de los cinco integrantes. Esta rama todavía está en proceso de integrar esos cambios. El inicio de sesión y el registro son vistas de ejemplo.
+
 Esta rama es donde se integra y se prueba el trabajo del equipo. **Nadie hace merge directo a `main`.**
 
 Aquí solo está el frontend que llevamos: `index.html`, `inicioSesion.html`, `registro.html`, `style.css` e `img/`.

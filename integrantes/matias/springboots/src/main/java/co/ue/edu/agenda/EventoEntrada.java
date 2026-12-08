@@ -3,6 +3,8 @@ package co.ue.edu.agenda;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
@@ -31,7 +33,9 @@ public class EventoEntrada {
     // Identificadores de otras tablas relacionadas
     private Long areaId;
     private Long categoriaId;
+    private boolean categoriaIndicada;
     private Long lugarId;
+    private boolean lugarIndicado;
 
     // Constructor vacio
     public EventoEntrada() {
@@ -39,6 +43,7 @@ public class EventoEntrada {
     }
 
     // Constructor con parametros para recibir los datos del evento
+    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
     public EventoEntrada(String evTitulo, String evDescripcion,
             LocalTime evHoraInicio, LocalTime evHoraFin,
             LocalDate evFecha, Long areaId,
@@ -50,8 +55,8 @@ public class EventoEntrada {
         this.evHoraFin = evHoraFin;
         this.evFecha = evFecha;
         this.areaId = areaId;
-        this.categoriaId = categoriaId;
-        this.lugarId = lugarId;
+        setCategoriaId(categoriaId);
+        setLugarId(lugarId);
     }
 
     // Getters y setters para obtener y modificar los datos
@@ -110,6 +115,12 @@ public class EventoEntrada {
 
     public void setCategoriaId(Long categoriaId) {
         this.categoriaId = categoriaId;
+        this.categoriaIndicada = true;
+    }
+
+    // Si se omite el campo al editar, el evento conserva su categoria.
+    public boolean tieneCategoriaIndicada() {
+        return categoriaIndicada;
     }
 
     public Long getLugarId() {
@@ -118,5 +129,10 @@ public class EventoEntrada {
 
     public void setLugarId(Long lugarId) {
         this.lugarId = lugarId;
+        this.lugarIndicado = true;
+    }
+
+    public boolean tieneLugarIndicado() {
+        return lugarIndicado;
     }
 }

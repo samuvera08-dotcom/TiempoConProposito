@@ -21,12 +21,17 @@ import co.ue.edu.agenda.EventoEntrada;
 @Transactional
 public class EventoService implements EventoI {
 
-    private EventoRepository repository;
+    private final EventoRepository repository;
+    private final CategoriaEventoService categorias;
+    private final LugarEstudioService lugares;
 
     //  inyeccion por constructor
-    public EventoService(EventoRepository repository) {
+    public EventoService(EventoRepository repository, CategoriaEventoService categorias,
+            LugarEstudioService lugares) {
         super();
         this.repository = repository;
+        this.categorias = categorias;
+        this.lugares = lugares;
     }
 
     // Listar todos los eventos de un usuario
@@ -60,6 +65,8 @@ public class EventoService implements EventoI {
             evento.setEvFecha(entrada.getEvFecha());
             evento.setEvHoraInicio(entrada.getEvHoraInicio());
             evento.setEvHoraFin(entrada.getEvHoraFin());
+            asignarCategoria(evento, entrada);
+            asignarLugar(evento, entrada);
 
             // Enviamos el evento al repository para guardarlo
             return repository.guardar(evento);
@@ -100,6 +107,8 @@ public class EventoService implements EventoI {
                 evento.setEvFecha(entrada.getEvFecha());
                 evento.setEvHoraInicio(entrada.getEvHoraInicio());
                 evento.setEvHoraFin(entrada.getEvHoraFin());
+                asignarCategoria(evento, entrada);
+                asignarLugar(evento, entrada);
 
                 // Guardamos los cambios realizados
                 return repository.guardar(evento);
@@ -151,6 +160,26 @@ public class EventoService implements EventoI {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "Error al eliminar el evento");
+        }
+    }
+
+    private void asignarCategoria(EventoEntitie evento, EventoEntrada entrada) {
+        if (entrada.tieneCategoriaIndicada()) {
+            Long categoriaId = entrada.getCategoriaId();
+            if (categoriaId != null) {
+                categorias.buscarDelUsuario(categoriaId, evento.getUsId());
+            }
+            evento.setCategoriaId(categoriaId);
+        }
+    }
+
+    private void asignarLugar(EventoEntitie evento, EventoEntrada entrada) {
+        if (entrada.tieneLugarIndicado()) {
+            Long lugarId = entrada.getLugarId();
+            if (lugarId != null) {
+                lugares.buscarDelUsuario(lugarId, evento.getUsId());
+            }
+            evento.setLugarId(lugarId);
         }
     }
 

@@ -32,7 +32,7 @@ public class EventoRepository {
 
     // Guardamos un evento nuevo o actualizamos uno existente
     public EventoEntitie guardar(EventoEntitie evento) {
-        return jpa.save(evento);
+        return jpa.saveAndFlush(evento);
     }
 
     // Eliminamos el evento de la base de datos

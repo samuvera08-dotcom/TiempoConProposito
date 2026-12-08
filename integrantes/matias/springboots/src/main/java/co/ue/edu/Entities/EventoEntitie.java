@@ -42,6 +42,12 @@ public class EventoEntitie {
     @Column(name = "us_id", nullable = false)
     private Long usId;
 
+    @Column(name = "categoria_id")
+    private Long categoriaId;
+
+    @Column(name = "lugar_id")
+    private Long lugarId;
+
     // Constructor vacio
     public EventoEntitie() {
         super();
@@ -115,6 +121,22 @@ public class EventoEntitie {
 
     public Long getUsId() {
         return usId;
+    }
+
+    public Long getCategoriaId() {
+        return categoriaId;
+    }
+
+    public void setCategoriaId(Long categoriaId) {
+        this.categoriaId = categoriaId;
+    }
+
+    public Long getLugarId() {
+        return lugarId;
+    }
+
+    public void setLugarId(Long lugarId) {
+        this.lugarId = lugarId;
     }
 
     public void setUsId(Long usId) {

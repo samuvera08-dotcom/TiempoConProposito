@@ -34,3 +34,16 @@ ALTER TABLE evento
     ADD COLUMN IF NOT EXISTS lugar_id BIGINT NULL,
     ADD FOREIGN KEY IF NOT EXISTS fk_evento_lugar_id (lugar_id)
         REFERENCES lugar_estudio (lugar_id) ON DELETE SET NULL;
+
+CREATE TABLE IF NOT EXISTS regla_repeticion (
+    regla_id BIGINT NOT NULL AUTO_INCREMENT,
+    ev_id BIGINT NOT NULL,
+    frecuencia VARCHAR(12) NOT NULL,
+    intervalo INT UNSIGNED NOT NULL,
+    fecha_fin DATE NULL,
+    PRIMARY KEY (regla_id),
+    FOREIGN KEY (ev_id) REFERENCES evento (ev_id),
+    UNIQUE (ev_id),
+    CHECK (frecuencia IN ('diaria', 'semanal', 'mensual', 'anual')),
+    CHECK (intervalo > 0)
+) ENGINE=InnoDB;

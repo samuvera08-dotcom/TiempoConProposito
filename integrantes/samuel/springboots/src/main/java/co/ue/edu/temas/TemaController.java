@@ -35,4 +35,32 @@ public class TemaController {
 		return ResponseEntity.status(HttpStatus.CREATED).body(creado);
 
 	}
+	
+	
+	@PutMapping("/{id}")
+	public ResponseEntity<TemaEntitie> actualizar(
+	        @PathVariable("usuarioId") Long usuarioId,
+	        @PathVariable("materiaId") Long materiaId,
+	        @PathVariable("id") Long id,
+	        @RequestBody TemaEntitie tema) {
+
+	    return ResponseEntity.of(
+	        service.actualizar(usuarioId, materiaId, id, tema)
+	    );
+	
+}
+	
+	
+	@DeleteMapping("/{id}")
+	public ResponseEntity<Void> eliminar(
+	        @PathVariable("usuarioId") Long usuarioId,
+	        @PathVariable("materiaId") Long materiaId,
+	        @PathVariable("id") Long id) {
+
+	    if (service.eliminar(usuarioId, materiaId, id)) {
+	        return ResponseEntity.noContent().build();
+	    }
+
+	    return ResponseEntity.notFound().build();
+	}
 }

@@ -26,8 +26,18 @@ public class TemaService {
 	}
 //este exigue siemore un contenido hatsa de 150 esta en la bd
 	private void validar(TemaEntitie tema) {
-		if (tema == null || tema.getNombre() == null)
-			;
+	    if (tema == null || tema.getNombre() == null
+	            || tema.getNombre().isBlank()) {
+	        throw new IllegalArgumentException(
+	            "El nombre del tema es obligatorio"
+	        );
+	    }
+
+	    if (tema.getNombre().strip().length() > 150) {
+	        throw new IllegalArgumentException(
+	            "El nombre no puede superar los 150 caracteres"
+	        );
+	    }
 	}
 
 	public List<TemaEntitie> listar(Long usuarioId, Long materiaId) {

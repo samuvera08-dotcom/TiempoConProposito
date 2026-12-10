@@ -5,13 +5,21 @@ import java.util.Optional;
 
 import co.ue.edu.entities.SesionEstudio;
 
+
 public interface SesionEstudioI {
 
-	List<SesionEstudio> getListEmployees();
-    List<SesionEstudio> saveEmployee(SesionEstudio employee);
-    SesionEstudio updateEmployee(SesionEstudio employee);
-    Optional<SesionEstudio> getEmployeeBycode(int code);
-    List<SesionEstudio> removeByCode(int code);
+    // Devuelve todas las sesiones de estudio registradas. 
+    List<SesionEstudio> getListEmployees();
 
-	
+    // Guarda una nueva sesion y devuelve la lista actualizada. 
+    List<SesionEstudio> saveEmployee(SesionEstudio employee);
+
+    // Actualiza una sesion existente y devuelve el objeto guardado.
+    SesionEstudio updateEmployee(SesionEstudio employee);
+
+    //Busca una sesion por su codigo (id). 
+    Optional<SesionEstudio> getEmployeeBycode(long code);
+
+    // Da de baja (logica) una sesion y devuelve la lista actualizada. 
+    List<SesionEstudio> removeByCode(long code);
 }

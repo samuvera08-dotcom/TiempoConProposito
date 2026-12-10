@@ -4,6 +4,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import co.ue.edu.entities.RevisionSemanal;
 
-public interface RevisionSemanalJpa extends JpaRepository<RevisionSemanal,Integer> {
+public interface RevisionSemanalJpa extends JpaRepository<RevisionSemanal, Long> {
 
 }

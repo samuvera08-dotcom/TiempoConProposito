@@ -7,6 +7,7 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.Valid;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -16,7 +17,7 @@ import co.ue.edu.presupuesto.entities.PresupuestoSemanalEntitie;
 import co.ue.edu.presupuesto.Service.PresupuestoSemanalService;
 
 @RestController
-@RequestMapping("/api/presupuesto-semanal")
+@RequestMapping(value = "/api/presupuesto-semanal", produces = MediaType.APPLICATION_JSON_VALUE)
 public class PresupuestoSemanalController {
     private final PresupuestoSemanalService service;
 
@@ -44,14 +45,14 @@ public class PresupuestoSemanalController {
         return service.buscar(usId, id);
     }
 
-    @PostMapping
+    @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<PresupuestoSemanalEntitie> crear(@RequestParam Long usId, @Valid @RequestBody Entrada entrada) {
         var creado = service.crear(usId, entrada.entidad());
         var ubicacion = URI.create("/api/presupuesto-semanal/" + creado.getPresupuestoId() + "?usId=" + usId);
         return ResponseEntity.created(ubicacion).body(creado);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
     public PresupuestoSemanalEntitie actualizar(@RequestParam Long usId, @PathVariable Long id,
             @Valid @RequestBody Entrada entrada) {
         return service.actualizar(usId, id, entrada.entidad());

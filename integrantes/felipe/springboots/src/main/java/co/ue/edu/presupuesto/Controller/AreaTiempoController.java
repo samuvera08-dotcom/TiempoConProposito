@@ -5,6 +5,7 @@ import java.util.List;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import jakarta.validation.Valid;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -14,7 +15,7 @@ import co.ue.edu.presupuesto.entities.AreaTiempoEntitie;
 import co.ue.edu.presupuesto.Service.AreaTiempoService;
 
 @RestController
-@RequestMapping("/api/area-tiempo")
+@RequestMapping(value = "/api/area-tiempo", produces = MediaType.APPLICATION_JSON_VALUE)
 public class AreaTiempoController {
     private final AreaTiempoService service;
 
@@ -39,15 +40,16 @@ public class AreaTiempoController {
     public AreaTiempoEntitie buscar(@RequestParam Long usId, @PathVariable Long id) {
         return service.buscar(usId, id);
     }
+    
 
-    @PostMapping
+    @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<AreaTiempoEntitie> crear(@RequestParam Long usId, @Valid @RequestBody Entrada entrada) {
         var creado = service.crear(usId, entrada.entidad());
         var ubicacion = URI.create("/api/area-tiempo/" + creado.getAreaId() + "?usId=" + usId);
         return ResponseEntity.created(ubicacion).body(creado);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
     public AreaTiempoEntitie actualizar(@RequestParam Long usId, @PathVariable Long id,
             @Valid @RequestBody Entrada entrada) {
         return service.actualizar(usId, id, entrada.entidad());
